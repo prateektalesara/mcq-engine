@@ -1,0 +1,1218 @@
+{
+  "id": "admission-class-7-mock-1",
+  "title": "Class 7 Admission Test – Mock Paper 1",
+  "description": "2-hour aptitude test for admission to Class 7: Mathematics (40), Science (40) and Hindi as 2nd language (20). MCQs, short answers, diagram labelling and written answers.",
+  "durationMinutes": 120,
+  "totalMarks": 100,
+  "instructions": [
+    "Time allowed: 2 hours. Maximum marks: 100.",
+    "The paper has three sections: A – Mathematics (40), B – Science (40), C – Hindi (20).",
+    "All questions are compulsory. There is no negative marking.",
+    "Keep a rough sheet, pencil and eraser ready. Calculators are NOT allowed.",
+    "For written answers you may type, or write on paper and tick 'I wrote my answer on paper'.",
+    "Your answers are saved automatically – if the page reloads, open the paper again and choose Resume.",
+    "Written answers are checked by a parent/teacher after you submit."
+  ],
+  "sections": [
+    {
+      "id": "math",
+      "title": "Section A – Mathematics",
+      "instructions": "16 MCQs (1 mark), 6 short answers (2 marks), 3 long answers (4 marks). Show working in long answers."
+    },
+    {
+      "id": "science",
+      "title": "Section B – Science",
+      "instructions": "16 MCQs (1 mark), 4 fill-in-the-blanks (1 mark), 2 diagram labelling, 6 written answers (2–3 marks)."
+    },
+    {
+      "id": "hindi",
+      "title": "Section C – Hindi (2nd Language)",
+      "instructions": "अपठित गद्यांश (4), व्याकरण (8), वाक्य रचना (3), अनुच्छेद लेखन (5)।"
+    }
+  ],
+  "passages": {
+    "hindi-passage-1": {
+      "title": "अपठित गद्यांश – ध्यान से पढ़िए",
+      "text": "एक गाँव में रामू नाम का एक किसान रहता था। वह बहुत मेहनती था। हर सुबह सूरज निकलने से पहले वह अपने खेत पर पहुँच जाता था। एक वर्ष गाँव में बारिश बहुत कम हुई। सभी किसान निराश होकर बैठ गए, पर रामू ने हार नहीं मानी। उसने गाँव के लोगों को इकट्ठा किया और सबने मिलकर एक पुराने तालाब की सफ़ाई की। कुछ ही दिनों में तालाब में पानी भरने लगा। उस पानी से सबके खेतों की सिंचाई हुई और फ़सल अच्छी हुई। गाँव वालों ने रामू की बहुत प्रशंसा की। रामू ने मुस्कुराकर कहा, \"यह मेरी नहीं, हम सबकी मेहनत का फल है।\""
+    }
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "What is the smallest 5-digit number that can be made using the digits 3, 0, 7, 1 and 5 (each digit used only once)?",
+      "options": [
+        "01357",
+        "10357",
+        "13057",
+        "10375"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "A number cannot start with 0.",
+      "explanation": "Put the smallest non-zero digit first (1), then 0, then the rest in increasing order: 10357.",
+      "id": 1,
+      "section": "math"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "Estimate 5,290 + 17,986 by rounding each number to the nearest thousand.",
+      "options": [
+        "22,000",
+        "23,000",
+        "24,000",
+        "23,300"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "5,290 is close to 5,000 and 17,986 is close to 18,000.",
+      "explanation": "5,290 ≈ 5,000 and 17,986 ≈ 18,000, so the estimate is 5,000 + 18,000 = 23,000.",
+      "id": 2,
+      "section": "math"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "What is the HCF of 36 and 48?",
+      "options": [
+        "6",
+        "12",
+        "18",
+        "144"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "Find the biggest number that divides both exactly.",
+      "explanation": "36 = 2×2×3×3 and 48 = 2×2×2×2×3. Common factors: 2×2×3 = 12.",
+      "id": 3,
+      "section": "math"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "What is the LCM of 12, 15 and 20?",
+      "options": [
+        "30",
+        "60",
+        "120",
+        "180"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "Find the smallest number that all three divide exactly.",
+      "explanation": "12 = 2²×3, 15 = 3×5, 20 = 2²×5. LCM = 2²×3×5 = 60.",
+      "id": 4,
+      "section": "math"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "Which of the following is a prime number?",
+      "options": [
+        "51",
+        "57",
+        "61",
+        "91"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "hint": "Check divisibility by 3 and 7.",
+      "explanation": "51 = 3×17, 57 = 3×19, 91 = 7×13. Only 61 has exactly two factors (1 and 61).",
+      "id": 5,
+      "section": "math"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "Find the value of (−8) + 5 − (−3).",
+      "options": [
+        "−6",
+        "0",
+        "6",
+        "−16"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "Subtracting a negative number is the same as adding it.",
+      "explanation": "(−8) + 5 = −3. Then −3 − (−3) = −3 + 3 = 0.",
+      "id": 6,
+      "section": "math"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "Which of these fractions is the largest?",
+      "options": [
+        "3/4",
+        "5/8",
+        "7/12",
+        "2/3"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "hint": "Convert them to the same denominator (24).",
+      "explanation": "3/4 = 18/24, 5/8 = 15/24, 7/12 = 14/24, 2/3 = 16/24. The largest is 3/4.",
+      "id": 7,
+      "section": "math"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "Which fraction is equal to 0.375?",
+      "options": [
+        "3/8",
+        "3/75",
+        "37/5",
+        "375/100"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "hint": "0.375 = 375/1000. Simplify it.",
+      "explanation": "0.375 = 375/1000. Divide top and bottom by 125: 3/8.",
+      "id": 8,
+      "section": "math"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "What is the ratio of 40 minutes to 2 hours in its simplest form?",
+      "options": [
+        "1 : 3",
+        "20 : 1",
+        "2 : 5",
+        "1 : 2"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "hint": "Change both to the same unit first.",
+      "explanation": "2 hours = 120 minutes. 40 : 120 = 1 : 3.",
+      "id": 9,
+      "section": "math"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "If 7 pens cost ₹84, how much will 12 such pens cost?",
+      "options": [
+        "₹132",
+        "₹144",
+        "₹156",
+        "₹168"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "Find the cost of one pen first (unitary method).",
+      "explanation": "1 pen = 84 ÷ 7 = ₹12. 12 pens = 12 × 12 = ₹144.",
+      "id": 10,
+      "section": "math"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "Sita is x years old. Her father's age is 4 years more than 3 times Sita's age. Which expression shows her father's age?",
+      "options": [
+        "4x + 3",
+        "3x + 4",
+        "3(x + 4)",
+        "x + 12"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "First '3 times x', then 'add 4'.",
+      "explanation": "3 times Sita's age = 3x; 4 years more = 3x + 4.",
+      "id": 11,
+      "section": "math"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "What comes next in the pattern: 2, 6, 12, 20, 30, ___ ?",
+      "options": [
+        "40",
+        "42",
+        "44",
+        "36"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "Look at the differences between the numbers.",
+      "explanation": "Differences are 4, 6, 8, 10, so the next difference is 12. 30 + 12 = 42.",
+      "id": 12,
+      "section": "math"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "In the figure, AOB is a straight line. Find the value of x.",
+      "options": [
+        "80°",
+        "90°",
+        "100°",
+        "70°"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "hint": "Angles on a straight line add up to 180°.",
+      "explanation": "35° + x + 65° = 180°, so x = 180° − 100° = 80°.",
+      "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 210\" font-family=\"Arial, sans-serif\"><rect width=\"420\" height=\"210\" fill=\"#ffffff\"/><line x1=\"30\" y1=\"170\" x2=\"390\" y2=\"170\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><line x1=\"210\" y1=\"170\" x2=\"341\" y2=\"78\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><line x1=\"210\" y1=\"170\" x2=\"142\" y2=\"25\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M245 170 A35 35 0 0 0 238.7 149.9\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\"/><path d=\"M232.9 153.9 A28 28 0 0 0 198.2 144.6\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\"/><path d=\"M195.2 138.3 A35 35 0 0 0 175 170\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"262\" y=\"158\" font-size=\"16\" fill=\"#1d4ed8\">35°</text><text x=\"222\" y=\"114\" font-size=\"18\" font-style=\"italic\" font-weight=\"bold\" fill=\"#b91c1c\">x</text><text x=\"140\" y=\"142\" font-size=\"16\" fill=\"#15803d\">65°</text><circle cx=\"210\" cy=\"170\" r=\"3.5\" fill=\"#1e293b\"/><text x=\"22\" y=\"194\" font-size=\"16\" font-weight=\"bold\">A</text><text x=\"386\" y=\"194\" font-size=\"16\" font-weight=\"bold\">B</text><text x=\"204\" y=\"194\" font-size=\"16\" font-weight=\"bold\">O</text></svg>",
+      "id": 13,
+      "section": "math"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "Which of these numbers are divisible by BOTH 3 and 4? (Select all that apply)",
+      "options": [
+        "48",
+        "64",
+        "84",
+        "90"
+      ],
+      "correctIndices": [
+        0,
+        2
+      ],
+      "hint": "Divisible by 3: sum of digits divisible by 3. Divisible by 4: last two digits divisible by 4.",
+      "explanation": "48 (4+8=12, 48÷4=12) ✓; 64 (6+4=10, not divisible by 3) ✗; 84 (8+4=12, 84÷4=21) ✓; 90 (90÷4 is not exact) ✗.",
+      "id": 14,
+      "section": "math"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "Look at the figure (all corners are right angles). What is its area?",
+      "options": [
+        "80 sq cm",
+        "68 sq cm",
+        "72 sq cm",
+        "36 sq cm"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "Think of it as a big 10 cm × 8 cm rectangle with a small rectangle cut out.",
+      "explanation": "Big rectangle = 10 × 8 = 80 sq cm. Cut-out = 4 × 3 = 12 sq cm. Area = 80 − 12 = 68 sq cm.",
+      "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 280\" font-family=\"Arial, sans-serif\"><rect width=\"380\" height=\"280\" fill=\"#ffffff\"/><path d=\"M60 40 L210 40 L210 115 L310 115 L310 240 L60 240 Z\" fill=\"#dbeafe\" stroke=\"#1e3a8a\" stroke-width=\"2.5\"/><text x=\"135\" y=\"30\" text-anchor=\"middle\" font-size=\"15\">6 cm</text><text x=\"218\" y=\"83\" font-size=\"15\">3 cm</text><text x=\"260\" y=\"107\" text-anchor=\"middle\" font-size=\"15\">4 cm</text><text x=\"318\" y=\"183\" font-size=\"15\">5 cm</text><text x=\"185\" y=\"262\" text-anchor=\"middle\" font-size=\"15\">10 cm</text><text x=\"12\" y=\"145\" font-size=\"15\">8 cm</text></svg>",
+      "id": 15,
+      "section": "math"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "In a pictograph, one ☺ stands for 4 students. The 'Cricket' row shows 6½ symbols. How many students like cricket?",
+      "options": [
+        "24",
+        "26",
+        "28",
+        "13"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "Half a symbol stands for half of 4.",
+      "explanation": "6 symbols = 6 × 4 = 24 students, half a symbol = 2 students. Total = 26.",
+      "id": 16,
+      "section": "math"
+    },
+    {
+      "type": "short",
+      "answerType": "number",
+      "answer": 36,
+      "marks": 2,
+      "text": "Find the perimeter of the figure (all corners are right angles).",
+      "hint": "Add the lengths of all six sides.",
+      "explanation": "6 + 3 + 4 + 5 + 10 + 8 = 36 cm. (It is the same as the perimeter of the full 10 × 8 rectangle.)",
+      "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 280\" font-family=\"Arial, sans-serif\"><rect width=\"380\" height=\"280\" fill=\"#ffffff\"/><path d=\"M60 40 L210 40 L210 115 L310 115 L310 240 L60 240 Z\" fill=\"#dbeafe\" stroke=\"#1e3a8a\" stroke-width=\"2.5\"/><text x=\"135\" y=\"30\" text-anchor=\"middle\" font-size=\"15\">6 cm</text><text x=\"218\" y=\"83\" font-size=\"15\">3 cm</text><text x=\"260\" y=\"107\" text-anchor=\"middle\" font-size=\"15\">4 cm</text><text x=\"318\" y=\"183\" font-size=\"15\">5 cm</text><text x=\"185\" y=\"262\" text-anchor=\"middle\" font-size=\"15\">10 cm</text><text x=\"12\" y=\"145\" font-size=\"15\">8 cm</text></svg>",
+      "unit": "cm",
+      "id": 17,
+      "section": "math"
+    },
+    {
+      "type": "short",
+      "answerType": "number",
+      "answer": 275,
+      "marks": 2,
+      "text": "A train leaves the station at 9:45 AM and reaches its destination at 2:20 PM the same day. How long is the journey in MINUTES?",
+      "hint": "Count 9:45 → 12:00 → 2:20.",
+      "explanation": "9:45 AM to 12:00 noon = 2 h 15 min; 12:00 to 2:20 PM = 2 h 20 min. Total = 4 h 35 min = 4×60 + 35 = 275 minutes.",
+      "unit": "minutes",
+      "id": 18,
+      "section": "math"
+    },
+    {
+      "type": "short",
+      "answerType": "number",
+      "answer": 60,
+      "marks": 2,
+      "text": "Find the value of 3/4 of 2/3 of 120.",
+      "hint": "'of' means multiply. Work from the right.",
+      "explanation": "2/3 of 120 = 80. 3/4 of 80 = 60.",
+      "id": 19,
+      "section": "math"
+    },
+    {
+      "type": "short",
+      "answerType": "number",
+      "answer": 295.75,
+      "marks": 2,
+      "text": "Ravi had ₹500. He spent ₹125.50 on books and ₹78.75 on a toy. How much money is left with him?",
+      "hint": "Add what he spent, then subtract from 500.",
+      "explanation": "Spent = 125.50 + 78.75 = ₹204.25. Left = 500.00 − 204.25 = ₹295.75.",
+      "unit": "₹",
+      "id": 20,
+      "section": "math"
+    },
+    {
+      "type": "short",
+      "answerType": "number",
+      "answer": 6,
+      "marks": 2,
+      "text": "Solve for x:  5x − 7 = 23",
+      "hint": "Add 7 to both sides first.",
+      "explanation": "5x − 7 = 23 → 5x = 30 → x = 6.",
+      "id": 21,
+      "section": "math"
+    },
+    {
+      "type": "short",
+      "answerType": "number",
+      "answer": 29,
+      "marks": 2,
+      "text": "What is the smallest number which, when divided by 6, 8 and 12, leaves a remainder of 5 in each case?",
+      "hint": "Find the LCM of 6, 8 and 12, then add the remainder.",
+      "explanation": "LCM of 6, 8, 12 = 24. Required number = 24 + 5 = 29.",
+      "id": 22,
+      "section": "math"
+    },
+    {
+      "type": "subjective",
+      "marks": 4,
+      "text": "A rectangular field is 45 m long and 30 m wide.\n(a) Find the perimeter of the field.\n(b) Find the cost of fencing it once at ₹15 per metre.\n(c) If a farmer puts wire around the field 3 times, what total length of wire is needed?\nShow your working.",
+      "modelAnswer": "(a) Perimeter = 2 × (45 + 30) = 2 × 75 = 150 m.\n(b) Cost = 150 × 15 = ₹2,250.\n(c) Wire for 3 rounds = 3 × 150 = 450 m.\n\nMarking: (a) 1.5 marks, (b) 1.5 marks, (c) 1 mark. Give part marks for correct method.",
+      "hint": "Perimeter of rectangle = 2 × (length + breadth).",
+      "explanation": "",
+      "lines": 10,
+      "id": 23,
+      "section": "math"
+    },
+    {
+      "type": "subjective",
+      "marks": 4,
+      "text": "Riya read 2/5 of a storybook on Monday and 1/3 of the book on Tuesday.\n(a) What fraction of the book did she read in the two days?\n(b) What fraction of the book is still left?\n(c) If the book has 300 pages, how many pages are left?\nShow your working.",
+      "modelAnswer": "(a) 2/5 + 1/3 = 6/15 + 5/15 = 11/15.\n(b) Left = 1 − 11/15 = 4/15.\n(c) 4/15 of 300 = 300 ÷ 15 × 4 = 20 × 4 = 80 pages.\n\nMarking: (a) 1.5 marks, (b) 1 mark, (c) 1.5 marks.",
+      "hint": "Use LCM of 5 and 3 to add the fractions.",
+      "explanation": "",
+      "lines": 10,
+      "id": 24,
+      "section": "math"
+    },
+    {
+      "type": "subjective",
+      "marks": 4,
+      "text": "Matchstick pattern: 1 square needs 4 matchsticks, 2 squares in a row need 7 matchsticks, 3 squares in a row need 10 matchsticks.\n(a) How many matchsticks are needed for 5 squares in a row?\n(b) Write a rule for the number of matchsticks needed for n squares.\n(c) How many squares in a row can be made with 61 matchsticks?",
+      "modelAnswer": "(a) Each new square adds 3 sticks: 4, 7, 10, 13, 16 → 16 matchsticks.\n(b) Matchsticks = 3n + 1.\n(c) 3n + 1 = 61 → 3n = 60 → n = 20 squares.\n\nMarking: (a) 1 mark, (b) 1.5 marks, (c) 1.5 marks.",
+      "hint": "How many new sticks does each extra square add?",
+      "explanation": "",
+      "lines": 10,
+      "id": 25,
+      "section": "math"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "Rice, wheat and potatoes are rich in which nutrient that mainly gives us energy?",
+      "options": [
+        "Proteins",
+        "Carbohydrates",
+        "Vitamins",
+        "Minerals"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "Energy-giving foods.",
+      "explanation": "Rice, wheat and potatoes are rich in carbohydrates (starch), which give us energy.",
+      "id": 26,
+      "section": "science"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "Deficiency of Vitamin C causes which disease?",
+      "options": [
+        "Rickets",
+        "Scurvy",
+        "Night blindness",
+        "Beriberi"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "Bleeding gums is a sign of this disease.",
+      "explanation": "Lack of Vitamin C causes scurvy (bleeding gums, slow healing of wounds). Rickets – Vitamin D, night blindness – Vitamin A, beriberi – Vitamin B1.",
+      "id": 27,
+      "section": "science"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "A few drops of iodine solution are added to a food sample and it turns blue-black. This shows that the food contains:",
+      "options": [
+        "Protein",
+        "Fat",
+        "Starch",
+        "Vitamin"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "hint": "Iodine test.",
+      "explanation": "Iodine turns blue-black in the presence of starch.",
+      "id": 28,
+      "section": "science"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "Which method is used to get salt from sea water?",
+      "options": [
+        "Filtration",
+        "Sedimentation",
+        "Evaporation",
+        "Winnowing"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "hint": "Water is heated by the sun in salt pans.",
+      "explanation": "Sea water is kept in shallow pits; the water evaporates and salt is left behind.",
+      "id": 29,
+      "section": "science"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "Which is the easiest way to separate iron pins mixed with sand?",
+      "options": [
+        "Sieving",
+        "Using a magnet",
+        "Handpicking",
+        "Decantation"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "Iron is attracted by…",
+      "explanation": "A magnet attracts the iron pins and leaves the sand behind.",
+      "id": 30,
+      "section": "science"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "Which of the following is a REVERSIBLE change?",
+      "options": [
+        "Burning of paper",
+        "Melting of ice",
+        "Cooking of rice",
+        "Rusting of iron"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "Can you get the original substance back?",
+      "explanation": "Melted ice (water) can be frozen back into ice. The other changes cannot be reversed.",
+      "id": 31,
+      "section": "science"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "Which type of joint is found at our elbow?",
+      "options": [
+        "Ball and socket joint",
+        "Hinge joint",
+        "Pivot joint",
+        "Fixed joint"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "It moves only back and forth, like a door.",
+      "explanation": "The elbow has a hinge joint – it allows movement in one direction only, like a door hinge.",
+      "id": 32,
+      "section": "science"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "Which of these helps a camel to live in the desert?",
+      "options": [
+        "Thick fur to keep warm",
+        "Long legs and ability to go without water for many days",
+        "Webbed feet for swimming",
+        "Gills for breathing"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "Deserts are hot, sandy and have very little water.",
+      "explanation": "Long legs keep the camel's body away from hot sand, and it can survive many days without water. Very little water is lost through its body.",
+      "id": 33,
+      "section": "science"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "The motion of the tip of the second hand of a clock is an example of:",
+      "options": [
+        "Rectilinear motion",
+        "Circular motion",
+        "Random motion",
+        "Zig-zag motion"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "What path does the tip follow?",
+      "explanation": "The tip moves along a circle around the centre of the clock – circular (and also periodic) motion.",
+      "id": 34,
+      "section": "science"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "How many centimetres are there in 1 kilometre?",
+      "options": [
+        "1,000",
+        "10,000",
+        "1,00,000",
+        "10,00,000"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "hint": "1 km = 1000 m and 1 m = 100 cm.",
+      "explanation": "1 km = 1000 m = 1000 × 100 cm = 1,00,000 cm.",
+      "id": 35,
+      "section": "science"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "Which of the following are good conductors of electricity? (Select all that apply)",
+      "options": [
+        "Iron nail",
+        "Copper wire",
+        "Rubber band",
+        "Aluminium foil"
+      ],
+      "correctIndices": [
+        0,
+        1,
+        3
+      ],
+      "hint": "Metals usually allow electricity to pass through them.",
+      "explanation": "Iron, copper and aluminium are metals and are good conductors. Rubber is an insulator.",
+      "id": 36,
+      "section": "science"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "The image formed in a pinhole camera is:",
+      "options": [
+        "Upright (erect)",
+        "Upside down (inverted)",
+        "Not formed at all",
+        "Always coloured differently"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "Light travels in straight lines through the pinhole.",
+      "explanation": "Because light travels in straight lines and crosses at the pinhole, the image is upside down (inverted).",
+      "id": 37,
+      "section": "science"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "Look at the circuit. What happens to the bulb?",
+      "options": [
+        "It glows brightly",
+        "It glows dimly",
+        "It does not glow because the circuit is open (incomplete)",
+        "It fuses immediately"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "hint": "Is the switch closed or open?",
+      "explanation": "The switch is open, so there is a gap in the circuit. Current cannot flow and the bulb does not glow.",
+      "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 220\" font-family=\"Arial, sans-serif\"><rect width=\"360\" height=\"220\" fill=\"#ffffff\"/><g stroke=\"#1e293b\" stroke-width=\"3\" fill=\"none\"><line x1=\"60\" y1=\"50\" x2=\"162\" y2=\"50\"/><line x1=\"198\" y1=\"50\" x2=\"300\" y2=\"50\"/><line x1=\"300\" y1=\"50\" x2=\"300\" y2=\"170\"/><line x1=\"300\" y1=\"170\" x2=\"210\" y2=\"170\"/><line x1=\"150\" y1=\"170\" x2=\"60\" y2=\"170\"/><line x1=\"60\" y1=\"170\" x2=\"60\" y2=\"115\"/><line x1=\"60\" y1=\"100\" x2=\"60\" y2=\"50\"/></g><line x1=\"38\" y1=\"100\" x2=\"82\" y2=\"100\" stroke=\"#1e293b\" stroke-width=\"3\"/><line x1=\"50\" y1=\"115\" x2=\"70\" y2=\"115\" stroke=\"#1e293b\" stroke-width=\"6\"/><text x=\"92\" y=\"113\" font-size=\"15\" fill=\"#0f172a\">Cell</text><circle cx=\"180\" cy=\"50\" r=\"18\" fill=\"#fffde7\" stroke=\"#1e293b\" stroke-width=\"3\"/><path d=\"M168 50 Q174 36 180 50 Q186 64 192 50\" fill=\"none\" stroke=\"#f57f17\" stroke-width=\"2\"/><text x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"15\" fill=\"#0f172a\">Bulb</text><circle cx=\"210\" cy=\"170\" r=\"4\" fill=\"#1e293b\"/><circle cx=\"150\" cy=\"170\" r=\"4\" fill=\"#1e293b\"/><line x1=\"150\" y1=\"170\" x2=\"200\" y2=\"138\" stroke=\"#1e293b\" stroke-width=\"3\"/><text x=\"180\" y=\"200\" text-anchor=\"middle\" font-size=\"15\" fill=\"#0f172a\">Switch</text></svg>",
+      "id": 38,
+      "section": "science"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "When the North pole of one bar magnet is brought near the North pole of another bar magnet, they:",
+      "options": [
+        "Attract each other",
+        "Repel each other",
+        "Do nothing",
+        "Lose their magnetism"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "Like poles …, unlike poles ….",
+      "explanation": "Like poles repel each other; unlike poles attract.",
+      "id": 39,
+      "section": "science"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "Plants lose water in the form of water vapour through tiny pores in their leaves. This process is called:",
+      "options": [
+        "Evaporation",
+        "Transpiration",
+        "Condensation",
+        "Precipitation"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "It begins with 'trans-'.",
+      "explanation": "Loss of water vapour from leaves through stomata is called transpiration.",
+      "id": 40,
+      "section": "science"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "Which gas makes up about 78% of the air around us?",
+      "options": [
+        "Oxygen",
+        "Nitrogen",
+        "Carbon dioxide",
+        "Argon"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "It is NOT the gas we need for breathing.",
+      "explanation": "Air is about 78% nitrogen and about 21% oxygen.",
+      "id": 41,
+      "section": "science"
+    },
+    {
+      "type": "short",
+      "answerType": "text",
+      "acceptedAnswers": [
+        "chlorophyll",
+        "chlorophyl"
+      ],
+      "answerDisplay": "Chlorophyll",
+      "marks": 1,
+      "text": "Fill in the blank: The green pigment in leaves that helps plants make food is called ______.",
+      "hint": "It traps sunlight.",
+      "explanation": "Chlorophyll is the green pigment that traps sunlight for photosynthesis.",
+      "id": 42,
+      "section": "science"
+    },
+    {
+      "type": "short",
+      "answerType": "text",
+      "acceptedAnswers": [
+        "compass",
+        "magnetic compass"
+      ],
+      "answerDisplay": "Compass",
+      "marks": 1,
+      "text": "Fill in the blank: A ______ is a device that uses a magnetic needle to find directions.",
+      "hint": "Sailors and travellers use it.",
+      "explanation": "A (magnetic) compass has a magnetised needle that always points North–South.",
+      "id": 43,
+      "section": "science"
+    },
+    {
+      "type": "short",
+      "answerType": "text",
+      "acceptedAnswers": [
+        "transparent"
+      ],
+      "answerDisplay": "Transparent",
+      "marks": 1,
+      "text": "Fill in the blank: Materials through which we can see clearly are called ______ materials.",
+      "hint": "Example: clear glass.",
+      "explanation": "Transparent materials (like clear glass) let almost all light pass through.",
+      "id": 44,
+      "section": "science"
+    },
+    {
+      "type": "short",
+      "answerType": "text",
+      "acceptedAnswers": [
+        "condensation"
+      ],
+      "answerDisplay": "Condensation",
+      "marks": 1,
+      "text": "Fill in the blank: The change of water vapour into tiny water droplets on cooling is called ______.",
+      "hint": "Water droplets on a cold glass.",
+      "explanation": "Condensation: water vapour → water on cooling. It forms clouds and the drops outside a cold glass.",
+      "id": 45,
+      "section": "science"
+    },
+    {
+      "type": "label",
+      "marks": 4,
+      "text": "The figure shows the inside (longitudinal section) of a flower. Write the names of the parts marked 1 to 8.",
+      "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 380\" font-family=\"Arial, sans-serif\"><rect width=\"420\" height=\"380\" fill=\"#ffffff\"/><path d=\"M204 300 L204 372 L216 372 L216 300 Z\" fill=\"#7cb342\" stroke=\"#33691e\" stroke-width=\"1.5\"/><path d=\"M185 300 Q140 300 118 270 Q160 276 192 292 Z\" fill=\"#8bc34a\" stroke=\"#33691e\" stroke-width=\"1.5\"/><path d=\"M235 300 Q280 300 302 270 Q260 276 228 292 Z\" fill=\"#8bc34a\" stroke=\"#33691e\" stroke-width=\"1.5\"/><path d=\"M190 292 Q100 262 92 140 Q150 175 198 284 Z\" fill=\"#f8bbd0\" stroke=\"#c2185b\" stroke-width=\"1.5\"/><path d=\"M230 292 Q320 262 328 140 Q270 175 222 284 Z\" fill=\"#f8bbd0\" stroke=\"#c2185b\" stroke-width=\"1.5\"/><ellipse cx=\"210\" cy=\"296\" rx=\"34\" ry=\"11\" fill=\"#9ccc65\" stroke=\"#33691e\" stroke-width=\"1.5\"/><path d=\"M192 288 Q172 230 160 182\" fill=\"none\" stroke=\"#f9a825\" stroke-width=\"3\"/><ellipse cx=\"158\" cy=\"168\" rx=\"9\" ry=\"16\" fill=\"#ffb300\" stroke=\"#e65100\" stroke-width=\"1.5\" transform=\"rotate(-15 158 168)\"/><path d=\"M228 288 Q248 230 260 182\" fill=\"none\" stroke=\"#f9a825\" stroke-width=\"3\"/><ellipse cx=\"262\" cy=\"168\" rx=\"9\" ry=\"16\" fill=\"#ffb300\" stroke=\"#e65100\" stroke-width=\"1.5\" transform=\"rotate(15 262 168)\"/><ellipse cx=\"210\" cy=\"258\" rx=\"25\" ry=\"32\" fill=\"#c5e1a5\" stroke=\"#33691e\" stroke-width=\"1.5\"/><circle cx=\"201\" cy=\"246\" r=\"5\" fill=\"#fff59d\" stroke=\"#827717\"/><circle cx=\"219\" cy=\"246\" r=\"5\" fill=\"#fff59d\" stroke=\"#827717\"/><circle cx=\"201\" cy=\"266\" r=\"5\" fill=\"#fff59d\" stroke=\"#827717\"/><circle cx=\"219\" cy=\"266\" r=\"5\" fill=\"#fff59d\" stroke=\"#827717\"/><path d=\"M205 228 L206 142 L214 142 L215 228 Z\" fill=\"#aed581\" stroke=\"#33691e\" stroke-width=\"1.5\"/><ellipse cx=\"210\" cy=\"136\" rx=\"17\" ry=\"9\" fill=\"#7cb342\" stroke=\"#33691e\" stroke-width=\"1.5\"/><line x1=\"226\" y1=\"134\" x2=\"380\" y2=\"62\" stroke=\"#334155\" stroke-width=\"1.3\"/><circle cx=\"226\" cy=\"134\" r=\"2.5\" fill=\"#334155\"/><circle cx=\"380\" cy=\"62\" r=\"13\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.8\"/><text x=\"380\" y=\"67\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">1</text><line x1=\"215\" y1=\"192\" x2=\"380\" y2=\"195\" stroke=\"#334155\" stroke-width=\"1.3\"/><circle cx=\"215\" cy=\"192\" r=\"2.5\" fill=\"#334155\"/><circle cx=\"380\" cy=\"195\" r=\"13\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.8\"/><text x=\"380\" y=\"200\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">2</text><line x1=\"224\" y1=\"281\" x2=\"380\" y2=\"268\" stroke=\"#334155\" stroke-width=\"1.3\"/><circle cx=\"224\" cy=\"281\" r=\"2.5\" fill=\"#334155\"/><circle cx=\"380\" cy=\"268\" r=\"13\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.8\"/><text x=\"380\" y=\"273\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">3</text><line x1=\"201\" y1=\"266\" x2=\"40\" y2=\"345\" stroke=\"#334155\" stroke-width=\"1.3\"/><circle cx=\"201\" cy=\"266\" r=\"2.5\" fill=\"#334155\"/><circle cx=\"40\" cy=\"345\" r=\"13\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.8\"/><text x=\"40\" y=\"350\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">4</text><line x1=\"150\" y1=\"163\" x2=\"40\" y2=\"100\" stroke=\"#334155\" stroke-width=\"1.3\"/><circle cx=\"150\" cy=\"163\" r=\"2.5\" fill=\"#334155\"/><circle cx=\"40\" cy=\"100\" r=\"13\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.8\"/><text x=\"40\" y=\"105\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">5</text><line x1=\"174\" y1=\"232\" x2=\"40\" y2=\"235\" stroke=\"#334155\" stroke-width=\"1.3\"/><circle cx=\"174\" cy=\"232\" r=\"2.5\" fill=\"#334155\"/><circle cx=\"40\" cy=\"235\" r=\"13\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.8\"/><text x=\"40\" y=\"240\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">6</text><line x1=\"125\" y1=\"205\" x2=\"40\" y2=\"168\" stroke=\"#334155\" stroke-width=\"1.3\"/><circle cx=\"125\" cy=\"205\" r=\"2.5\" fill=\"#334155\"/><circle cx=\"40\" cy=\"168\" r=\"13\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.8\"/><text x=\"40\" y=\"173\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">7</text><line x1=\"150\" y1=\"289\" x2=\"40\" y2=\"295\" stroke=\"#334155\" stroke-width=\"1.3\"/><circle cx=\"150\" cy=\"289\" r=\"2.5\" fill=\"#334155\"/><circle cx=\"40\" cy=\"295\" r=\"13\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.8\"/><text x=\"40\" y=\"300\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">8</text></svg>",
+      "diagramCaption": "Longitudinal section of a flower",
+      "labels": [
+        {
+          "n": 1,
+          "answer": "Stigma",
+          "accepted": [
+            "stigma"
+          ]
+        },
+        {
+          "n": 2,
+          "answer": "Style",
+          "accepted": [
+            "style"
+          ]
+        },
+        {
+          "n": 3,
+          "answer": "Ovary",
+          "accepted": [
+            "ovary"
+          ]
+        },
+        {
+          "n": 4,
+          "answer": "Ovule",
+          "accepted": [
+            "ovule",
+            "ovules",
+            "egg",
+            "eggs"
+          ]
+        },
+        {
+          "n": 5,
+          "answer": "Anther",
+          "accepted": [
+            "anther",
+            "anthers"
+          ]
+        },
+        {
+          "n": 6,
+          "answer": "Filament",
+          "accepted": [
+            "filament",
+            "filaments"
+          ]
+        },
+        {
+          "n": 7,
+          "answer": "Petal",
+          "accepted": [
+            "petal",
+            "petals",
+            "corolla"
+          ]
+        },
+        {
+          "n": 8,
+          "answer": "Sepal",
+          "accepted": [
+            "sepal",
+            "sepals",
+            "calyx"
+          ]
+        }
+      ],
+      "hint": "Female part: stigma, style, ovary (with ovules). Male part: anther and filament.",
+      "explanation": "Pistil (female part) = stigma (1) + style (2) + ovary (3) containing ovules (4). Stamen (male part) = anther (5) + filament (6). Petals (7) are colourful to attract insects; sepals (8) are the green leaf-like parts that protect the bud.",
+      "id": 46,
+      "section": "science"
+    },
+    {
+      "type": "label",
+      "marks": 2,
+      "text": "Label the parts of the leaf marked 1 to 4.",
+      "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 260\" font-family=\"Arial, sans-serif\"><rect width=\"420\" height=\"260\" fill=\"#ffffff\"/><path d=\"M25 126 L112 127 L112 133 L25 134 Z\" fill=\"#66bb6a\" stroke=\"#2e7d32\" stroke-width=\"1.5\"/><path d=\"M110 130 Q245 20 380 130 Q245 240 110 130 Z\" fill=\"#81c784\" stroke=\"#2e7d32\" stroke-width=\"2\"/><line x1=\"110\" y1=\"130\" x2=\"374\" y2=\"130\" stroke=\"#1b5e20\" stroke-width=\"3\"/><path d=\"M150 130 Q162 119 180 96\" fill=\"none\" stroke=\"#1b5e20\" stroke-width=\"1.6\"/><path d=\"M150 130 Q162 141 180 164\" fill=\"none\" stroke=\"#1b5e20\" stroke-width=\"1.6\"/><path d=\"M195 130 Q207 113 225 84\" fill=\"none\" stroke=\"#1b5e20\" stroke-width=\"1.6\"/><path d=\"M195 130 Q207 147 225 176\" fill=\"none\" stroke=\"#1b5e20\" stroke-width=\"1.6\"/><path d=\"M240 130 Q252 113 270 85\" fill=\"none\" stroke=\"#1b5e20\" stroke-width=\"1.6\"/><path d=\"M240 130 Q252 146 270 175\" fill=\"none\" stroke=\"#1b5e20\" stroke-width=\"1.6\"/><path d=\"M285 130 Q297 120 315 98\" fill=\"none\" stroke=\"#1b5e20\" stroke-width=\"1.6\"/><path d=\"M285 130 Q297 140 315 162\" fill=\"none\" stroke=\"#1b5e20\" stroke-width=\"1.6\"/><path d=\"M325 130 Q337 129 350 116\" fill=\"none\" stroke=\"#1b5e20\" stroke-width=\"1.6\"/><path d=\"M325 130 Q337 131 350 144\" fill=\"none\" stroke=\"#1b5e20\" stroke-width=\"1.6\"/><line x1=\"228\" y1=\"110\" x2=\"230\" y2=\"25\" stroke=\"#334155\" stroke-width=\"1.3\"/><circle cx=\"228\" cy=\"110\" r=\"2.5\" fill=\"#334155\"/><circle cx=\"230\" cy=\"25\" r=\"13\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.8\"/><text x=\"230\" y=\"30\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">1</text><line x1=\"300\" y1=\"130\" x2=\"320\" y2=\"235\" stroke=\"#334155\" stroke-width=\"1.3\"/><circle cx=\"300\" cy=\"130\" r=\"2.5\" fill=\"#334155\"/><circle cx=\"320\" cy=\"235\" r=\"13\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.8\"/><text x=\"320\" y=\"240\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">2</text><line x1=\"210\" y1=\"154\" x2=\"180\" y2=\"240\" stroke=\"#334155\" stroke-width=\"1.3\"/><circle cx=\"210\" cy=\"154\" r=\"2.5\" fill=\"#334155\"/><circle cx=\"180\" cy=\"240\" r=\"13\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.8\"/><text x=\"180\" y=\"245\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">3</text><line x1=\"60\" y1=\"128\" x2=\"60\" y2=\"62\" stroke=\"#334155\" stroke-width=\"1.3\"/><circle cx=\"60\" cy=\"128\" r=\"2.5\" fill=\"#334155\"/><circle cx=\"60\" cy=\"62\" r=\"13\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.8\"/><text x=\"60\" y=\"67\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">4</text></svg>",
+      "diagramCaption": "Parts of a leaf",
+      "labels": [
+        {
+          "n": 1,
+          "answer": "Lamina (leaf blade)",
+          "accepted": [
+            "lamina",
+            "leaf blade",
+            "blade"
+          ]
+        },
+        {
+          "n": 2,
+          "answer": "Midrib",
+          "accepted": [
+            "midrib",
+            "mid rib",
+            "mid-rib"
+          ]
+        },
+        {
+          "n": 3,
+          "answer": "Vein",
+          "accepted": [
+            "vein",
+            "veins"
+          ]
+        },
+        {
+          "n": 4,
+          "answer": "Petiole (leaf stalk)",
+          "accepted": [
+            "petiole",
+            "leaf stalk",
+            "stalk"
+          ]
+        }
+      ],
+      "hint": "The stalk joins the leaf to the stem.",
+      "explanation": "1 – Lamina (the broad green part), 2 – Midrib (the thick central vein), 3 – Vein, 4 – Petiole (the stalk that joins the leaf to the stem).",
+      "id": 47,
+      "section": "science"
+    },
+    {
+      "type": "subjective",
+      "marks": 2,
+      "text": "Why do we need roughage (dietary fibre) in our food? Name TWO foods that are good sources of roughage.",
+      "modelAnswer": "Roughage does not give nutrients but helps our body get rid of undigested food and prevents constipation (helps digestion / bowel movement).\nSources: whole grains, pulses, fresh fruits, green vegetables, salad (any two).\n\nMarking: reason 1 mark, two sources 1 mark.",
+      "hint": "Think about digestion.",
+      "explanation": "",
+      "lines": 6,
+      "id": 48,
+      "section": "science"
+    },
+    {
+      "type": "subjective",
+      "marks": 2,
+      "text": "Give ONE difference between a herb and a shrub, with one example of each.",
+      "modelAnswer": "Herb: small plant with a green, soft, tender stem (e.g. tomato, wheat, mint, grass).\nShrub: medium-sized plant with a hard, woody stem that branches near the base (e.g. rose, hibiscus, lemon, tulsi).\n\nMarking: difference 1 mark, examples ½ mark each.",
+      "hint": "Look at the stem.",
+      "explanation": "",
+      "lines": 6,
+      "id": 49,
+      "section": "science"
+    },
+    {
+      "type": "subjective",
+      "marks": 2,
+      "text": "Why are the handles of tools used by electricians (like pliers and screwdrivers) covered with plastic or rubber?",
+      "modelAnswer": "Plastic and rubber are insulators – they do not let electricity pass through. The covering protects the electrician from getting an electric shock.\n\nMarking: 'insulator' 1 mark, 'protects from shock' 1 mark.",
+      "hint": "Conductors vs insulators.",
+      "explanation": "",
+      "lines": 6,
+      "id": 50,
+      "section": "science"
+    },
+    {
+      "type": "subjective",
+      "marks": 2,
+      "text": "Name the male and the female reproductive parts of a flower. Write ONE function of each.",
+      "modelAnswer": "Male part: Stamen (anther + filament) – the anther makes pollen grains.\nFemale part: Pistil (stigma + style + ovary) – the stigma receives pollen / the ovary contains ovules which become seeds.\n\nMarking: ½ mark for each name, ½ mark for each function.",
+      "hint": "Think about the flower diagram you labelled.",
+      "explanation": "",
+      "lines": 6,
+      "id": 51,
+      "section": "science"
+    },
+    {
+      "type": "subjective",
+      "marks": 3,
+      "text": "Explain the water cycle in your own words. Use the words evaporation, condensation and precipitation.",
+      "modelAnswer": "The sun heats water in seas, rivers and lakes and it turns into water vapour (evaporation); plants also give out water vapour (transpiration). The vapour rises, cools high up and turns into tiny droplets forming clouds (condensation). When the droplets become heavy, they fall back as rain, hail or snow (precipitation). The water flows back to rivers and seas, and the cycle repeats.\n\nMarking: 1 mark for each correctly explained step.",
+      "hint": "Sea → clouds → rain → sea.",
+      "explanation": "",
+      "lines": 9,
+      "id": 52,
+      "section": "science"
+    },
+    {
+      "type": "subjective",
+      "marks": 3,
+      "text": "Ravi washed two identical handkerchiefs. He spread one out in the sunlight and kept the other folded in the shade.\n(a) Which one will dry first?\n(b) Give TWO reasons for your answer.\n(c) What does this tell us about evaporation?",
+      "modelAnswer": "(a) The handkerchief spread out in the sunlight dries first.\n(b) 1. Sunlight gives more heat, so water evaporates faster. 2. Spreading out increases the exposed surface area, so more water evaporates at once. (Moving air/wind also helps.)\n(c) Evaporation is faster at higher temperature and when the surface area is larger.\n\nMarking: 1 mark each for (a), (b), (c).",
+      "hint": "Think about heat and surface area.",
+      "explanation": "",
+      "lines": 9,
+      "id": 53,
+      "section": "science"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "रामू कैसा किसान था?",
+      "options": [
+        "मेहनती",
+        "आलसी",
+        "डरपोक",
+        "घमंडी"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "hint": "गद्यांश की दूसरी पंक्ति पढ़िए।",
+      "explanation": "गद्यांश में लिखा है – 'वह बहुत मेहनती था।'",
+      "passageId": "hindi-passage-1",
+      "id": 54,
+      "section": "hindi"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "उस वर्ष गाँव में कौन-सी समस्या आई?",
+      "options": [
+        "बाढ़ आ गई",
+        "बारिश बहुत कम हुई",
+        "फ़सल में कीड़े लग गए",
+        "तालाब टूट गया"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "मौसम के बारे में सोचिए।",
+      "explanation": "'एक वर्ष गाँव में बारिश बहुत कम हुई।'",
+      "passageId": "hindi-passage-1",
+      "id": 55,
+      "section": "hindi"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "रामू और गाँव वालों ने मिलकर क्या किया?",
+      "options": [
+        "नया कुआँ खोदा",
+        "शहर से पानी मँगवाया",
+        "पुराने तालाब की सफ़ाई की",
+        "खेत बेच दिए"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "hint": "तालाब में पानी कैसे भरा?",
+      "explanation": "'सबने मिलकर एक पुराने तालाब की सफ़ाई की।'",
+      "passageId": "hindi-passage-1",
+      "id": 56,
+      "section": "hindi"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "इस गद्यांश से हमें क्या शिक्षा मिलती है?",
+      "options": [
+        "अकेले काम करना अच्छा है",
+        "मिलकर मेहनत करने से हर समस्या हल हो सकती है",
+        "बारिश न हो तो खेती छोड़ देनी चाहिए",
+        "प्रशंसा पाने के लिए काम करना चाहिए"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "रामू की अंतिम बात पढ़िए।",
+      "explanation": "रामू ने कहा – 'यह हम सबकी मेहनत का फल है।' एकता और मेहनत से समस्या हल होती है।",
+      "passageId": "hindi-passage-1",
+      "id": 57,
+      "section": "hindi"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "'प्रशंसा' शब्द का विलोम (उल्टा अर्थ) क्या है?",
+      "options": [
+        "निंदा",
+        "तारीफ़",
+        "स्तुति",
+        "बड़ाई"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "hint": "तारीफ़ का उल्टा।",
+      "explanation": "प्रशंसा = तारीफ़; इसका विलोम है निंदा। (तारीफ़, स्तुति, बड़ाई – पर्यायवाची हैं।)",
+      "id": 58,
+      "section": "hindi"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "'पानी' शब्द का पर्यायवाची (समान अर्थ) शब्द कौन-सा है?",
+      "options": [
+        "जल",
+        "अग्नि",
+        "पवन",
+        "धरती"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "hint": "नीर, वारि, …",
+      "explanation": "पानी के पर्यायवाची: जल, नीर, वारि। अग्नि = आग, पवन = हवा।",
+      "id": 59,
+      "section": "hindi"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "'गंगा एक पवित्र नदी है।' – इस वाक्य में व्यक्तिवाचक संज्ञा कौन-सी है?",
+      "options": [
+        "गंगा",
+        "एक",
+        "पवित्र",
+        "नदी"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "hint": "किसी विशेष व्यक्ति, स्थान या वस्तु का नाम।",
+      "explanation": "'गंगा' एक विशेष नदी का नाम है, इसलिए व्यक्तिवाचक संज्ञा है। 'नदी' जातिवाचक संज्ञा है।",
+      "id": 60,
+      "section": "hindi"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "'कहानी' शब्द का बहुवचन क्या है?",
+      "options": [
+        "कहानियाँ",
+        "कहानीयाँ",
+        "कहानिये",
+        "कहानीएँ"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "hint": "ई-कारांत स्त्रीलिंग शब्द में 'ई' → 'इयाँ'।",
+      "explanation": "कहानी → कहानियाँ (जैसे नदी → नदियाँ)।",
+      "id": 61,
+      "section": "hindi"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "'शेर' शब्द का स्त्रीलिंग क्या है?",
+      "options": [
+        "शेरनी",
+        "शेराइन",
+        "शेरी",
+        "शेरानी"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "hint": "मोर → मोरनी",
+      "explanation": "शेर → शेरनी।",
+      "id": 62,
+      "section": "hindi"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "'मोहन मीठे आम खाता है।' – इस वाक्य में विशेषण शब्द कौन-सा है?",
+      "options": [
+        "मोहन",
+        "मीठे",
+        "आम",
+        "खाता"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "जो शब्द संज्ञा की विशेषता बताए।",
+      "explanation": "'मीठे' शब्द आम की विशेषता बता रहा है, इसलिए यह विशेषण है।",
+      "id": 63,
+      "section": "hindi"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "निम्नलिखित में से सर्वनाम शब्द कौन-सा है?",
+      "options": [
+        "लड़का",
+        "वह",
+        "सुंदर",
+        "दौड़ना"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "संज्ञा के स्थान पर आने वाला शब्द।",
+      "explanation": "'वह' संज्ञा के स्थान पर आता है – सर्वनाम। लड़का – संज्ञा, सुंदर – विशेषण, दौड़ना – क्रिया।",
+      "id": 64,
+      "section": "hindi"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "मुहावरा 'नौ दो ग्यारह होना' का अर्थ है:",
+      "options": [
+        "भाग जाना",
+        "गिनती करना",
+        "पैसे कमाना",
+        "बहुत खुश होना"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "hint": "चोर पुलिस को देखकर …",
+      "explanation": "'नौ दो ग्यारह होना' = भाग जाना। उदाहरण: पुलिस को देखते ही चोर नौ दो ग्यारह हो गया।",
+      "id": 65,
+      "section": "hindi"
+    },
+    {
+      "type": "subjective",
+      "marks": 3,
+      "text": "नीचे दिए गए शब्दों से एक-एक सार्थक वाक्य बनाइए:\n(क) विद्यालय\n(ख) मित्र\n(ग) बारिश\n\n(आप हिंदी में टाइप कर सकते हैं, या रोमन अक्षरों में (Hinglish) लिख सकते हैं, या काग़ज़ पर लिखकर नीचे 'I wrote my answer on paper' पर टिक करें।)",
+      "modelAnswer": "उदाहरण:\n(क) मेरा विद्यालय बहुत सुंदर है।\n(ख) राहुल मेरा सबसे अच्छा मित्र है।\n(ग) कल रात बहुत तेज़ बारिश हुई।\n\nअंक: हर सही, पूरे वाक्य के लिए 1 अंक (वर्तनी की छोटी गलतियों पर अंक न काटें)।",
+      "hint": "हर वाक्य में कर्ता और क्रिया होनी चाहिए।",
+      "explanation": "",
+      "lines": 6,
+      "id": 66,
+      "section": "hindi"
+    },
+    {
+      "type": "subjective",
+      "marks": 5,
+      "text": "किसी एक विषय पर लगभग 60–80 शब्दों में अनुच्छेद लिखिए:\n(क) मेरा प्रिय त्योहार\n(ख) मेरा विद्यालय\n(ग) पेड़ों का महत्व\n\n(आप हिंदी में टाइप कर सकते हैं, या रोमन अक्षरों में (Hinglish) लिख सकते हैं, या काग़ज़ पर लिखकर नीचे 'I wrote my answer on paper' पर टिक करें।)",
+      "modelAnswer": "नमूना – पेड़ों का महत्व:\nपेड़ हमारे सच्चे मित्र हैं। ये हमें शुद्ध हवा (ऑक्सीजन) देते हैं और हवा को साफ़ रखते हैं। पेड़ों से हमें फल, लकड़ी, दवाइयाँ और छाया मिलती है। पक्षी पेड़ों पर अपने घोंसले बनाते हैं। पेड़ बारिश लाने में मदद करते हैं और मिट्टी को बहने से रोकते हैं। आजकल लोग पेड़ काट रहे हैं जिससे प्रदूषण बढ़ रहा है। हमें अधिक से अधिक पेड़ लगाने चाहिए और उनकी रक्षा करनी चाहिए।\n\nअंक: विषय-वस्तु 2, भाषा/वाक्य-रचना 2, शब्द-सीमा व प्रस्तुति 1।",
+      "hint": "शुरुआत, मुख्य बातें (3–4 वाक्य) और अंत लिखें।",
+      "explanation": "",
+      "lines": 12,
+      "id": 67,
+      "section": "hindi"
+    }
+  ]
+}

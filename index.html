@@ -53,7 +53,7 @@
     </style>
 </head>
 
-<body class="bg-slate-50 text-slate-900 font-sans min-h-screen">
+<body class="bg-slate-50 print:bg-white text-slate-900 font-sans min-h-screen">
 <div id="root"></div>
 
 <script type="text/babel">
@@ -61,6 +61,8 @@
 
     // --- CONFIGURATION ---
     const REGISTRY_URL = "https://api.npoint.io/bc41e105b68599aaea13";
+    // Papers bundled with the site (served from this repo / GitHub Pages, no npoint needed).
+    const LOCAL_REGISTRY_URL = "lessons/local-registry.json";
 
     // --- 0. UTILS & ICONS ---
     const ICONS = {
@@ -91,22 +93,144 @@
         );
     };
 
-    const calculateStats = (paper, userAnswers) => {
-        let correct = 0, wrong = 0, unattempted = 0, attempted = 0;
-        paper.questions.forEach(q => {
-            const uAns = userAnswers[q.id] || [];
-            if (uAns.length === 0) {
-                unattempted++;
-            } else {
-                attempted++;
-                const sortedU = [...uAns].sort();
-                const sortedC = [...q.correctIndices].sort();
-                if (JSON.stringify(sortedU) === JSON.stringify(sortedC)) correct++;
-                else wrong++;
+    // --- 0b. QUESTION TYPES & GRADING ---
+    // type: 'mcq' (default) | 'short' | 'label' | 'subjective'. marks default to 1.
+    const qType = (q) => q.type || 'mcq';
+    const getMarks = (q) => (typeof q.marks === 'number' ? q.marks : 1);
+    const round2 = (n) => Math.round(n * 100) / 100;
+    const fmt = (n) => String(round2(n || 0));
+    const TYPE_LABELS = { mcq: 'MCQ', short: 'Short answer', label: 'Label the diagram', subjective: 'Written answer' };
+
+    const normalizeText = (s) => String(s ?? '')
+        .normalize('NFC').toLowerCase()
+        .replace(/[.,!?;:'"()\[\]{}।\-_/]/g, ' ')
+        .replace(/\s+/g, ' ').trim()
+        .replace(/^(the|a|an) /, '');
+
+    const levenshtein = (a, b) => {
+        const dp = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+        for (let j = 1; j <= b.length; j++) dp[0][j] = j;
+        for (let i = 1; i <= a.length; i++) {
+            for (let j = 1; j <= b.length; j++) {
+                dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
             }
+        }
+        return dp[a.length][b.length];
+    };
+
+    // Kid-friendly text match: ignores case/punctuation, allows a small spelling slip,
+    // and accepts the right word inside a longer answer ("the stigma").
+    const fuzzyEqual = (input, target) => {
+        const a = normalizeText(input), b = normalizeText(target);
+        if (!a || !b) return false;
+        if (a === b) return true;
+        if ((' ' + a + ' ').includes(' ' + b + ' ')) return true;
+        const tol = b.length >= 8 ? 2 : b.length >= 5 ? 1 : 0;
+        return tol > 0 && levenshtein(a, b) <= tol;
+    };
+
+    const parseNumber = (s) => {
+        if (s === null || s === undefined) return null;
+        const t = String(s).replace(/,/g, '').replace(/₹|rs\.?|inr/gi, ' ').replace(/[−–]/g, '-').trim();
+        const frac = t.match(/(-?\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/);
+        if (frac) return parseFloat(frac[1]) / parseFloat(frac[2]);
+        const m = t.match(/-?\d*\.?\d+/);
+        return m ? parseFloat(m[0]) : null;
+    };
+
+    const checkShort = (q, ans) => {
+        if (q.answerType === 'number') {
+            const v = parseNumber(ans);
+            if (v === null || isNaN(v)) return false;
+            return Math.abs(v - Number(q.answer)) <= (q.tolerance ?? 0.001);
+        }
+        const accepted = q.acceptedAnswers || (q.answer != null ? [q.answer] : []);
+        return accepted.some(a => q.fuzzy === false ? normalizeText(a) === normalizeText(ans) : fuzzyEqual(ans, a));
+    };
+
+    const checkLabel = (label, value) => (label.accepted || [label.answer]).some(a => fuzzyEqual(value, a));
+
+    const shortAnswerText = (q) => q.answerDisplay || (q.answerType === 'number'
+        ? `${q.unit === '₹' ? '₹' : ''}${q.answer}${q.unit && q.unit !== '₹' ? ' ' + q.unit : ''}`
+        : (q.acceptedAnswers || [q.answer])[0]);
+
+    const isAttemptedAnswer = (q, ans) => {
+        if (ans === undefined || ans === null) return false;
+        switch (qType(q)) {
+            case 'short': return String(ans).trim().length > 0;
+            case 'subjective': return !!((ans.text || '').trim() || ans.onPaper);
+            case 'label': return Object.values(ans).some(v => String(v || '').trim());
+            default: return Array.isArray(ans) && ans.length > 0;
+        }
+    };
+
+    const sameSet = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
+
+    // status: correct | partial | wrong | skipped | pending (written answer not yet graded)
+    const gradeQuestion = (q, ans, manual) => {
+        const type = qType(q), max = getMarks(q), attempted = isAttemptedAnswer(q, ans);
+        let auto = null, labelResults = null;
+        if (type === 'mcq') auto = attempted && sameSet(ans, q.correctIndices) ? max : 0;
+        else if (type === 'short') auto = attempted && checkShort(q, ans) ? max : 0;
+        else if (type === 'label') {
+            const given = ans || {};
+            labelResults = (q.labels || []).map(l => ({ ...l, given: given[l.n] || '', ok: checkLabel(l, given[l.n]) }));
+            const ok = labelResults.filter(r => r.ok).length;
+            auto = labelResults.length ? round2(max * ok / labelResults.length) : 0;
+        }
+        const hasManual = manual !== undefined && manual !== null && manual !== '' && !isNaN(Number(manual));
+        const earned = hasManual ? Math.max(0, Math.min(max, Number(manual))) : (auto ?? 0);
+        let status;
+        if (!hasManual && !attempted) status = 'skipped';
+        else if (!hasManual && auto === null) status = 'pending';
+        else if (earned >= max) status = 'correct';
+        else if (earned > 0) status = 'partial';
+        else status = attempted ? 'wrong' : 'skipped';
+        return { earned, max, status, auto, labelResults, attempted, manual: hasManual };
+    };
+
+    const groupQuestions = (paper) => {
+        const groups = [];
+        const byId = {};
+        (paper.sections || []).forEach(s => { byId[s.id] = { ...s, items: [] }; groups.push(byId[s.id]); });
+        paper.questions.forEach((q, idx) => {
+            const sid = q.section || '_';
+            if (!byId[sid]) { byId[sid] = { id: sid, title: sid === '_' ? '' : sid, items: [] }; groups.push(byId[sid]); }
+            byId[sid].items.push({ q, idx });
         });
-        const percentage = Math.round((correct / paper.questions.length) * 100);
-        return { correct, wrong, unattempted, attempted, total: paper.questions.length, percentage };
+        return groups.filter(g => g.items.length > 0);
+    };
+
+    const sectionTitle = (paper, q) => (paper.sections || []).find(s => s.id === q.section)?.title || '';
+    const totalMarksOf = (paper) => paper.questions.reduce((s, q) => s + getMarks(q), 0);
+
+    const calculateStats = (paper, userAnswers, manualMarks = {}) => {
+        let correct = 0, wrong = 0, partial = 0, unattempted = 0, attempted = 0, pending = 0, earned = 0, totalMarks = 0;
+        const sections = groupQuestions(paper).map(g => ({ id: g.id, title: g.title, earned: 0, max: 0 }));
+        const secById = Object.fromEntries(sections.map(s => [s.id, s]));
+        paper.questions.forEach(q => {
+            const g = gradeQuestion(q, (userAnswers || {})[q.id], manualMarks[q.id]);
+            totalMarks += g.max;
+            earned += g.earned;
+            if (g.attempted) attempted++;
+            if (g.status === 'correct') correct++;
+            else if (g.status === 'partial') partial++;
+            else if (g.status === 'wrong') wrong++;
+            else if (g.status === 'pending') pending++;
+            else unattempted++;
+            const s = secById[q.section || '_'];
+            if (s) { s.earned = round2(s.earned + g.earned); s.max += g.max; }
+        });
+        const percentage = totalMarks ? Math.round((earned / totalMarks) * 100) : 0;
+        return { correct, wrong, partial, unattempted, attempted, pending, total: paper.questions.length, earned: round2(earned), totalMarks, percentage, sections };
+    };
+
+    // Autosave of an in-progress attempt (survives reloads).
+    const Progress = {
+        key: (id) => `apt-progress:${id}`,
+        load(id) { try { return JSON.parse(localStorage.getItem(this.key(id))); } catch (e) { return null; } },
+        save(id, data) { try { localStorage.setItem(this.key(id), JSON.stringify(data)); } catch (e) { /* storage full */ } },
+        clear(id) { localStorage.removeItem(this.key(id)); }
     };
 
     // --- 1. SAMPLE DATA ---
@@ -281,9 +405,18 @@
         },
 
         async syncRegistry() {
+            return this.syncFrom(REGISTRY_URL);
+        },
+
+        async syncLocal() {
+            return this.syncFrom(LOCAL_REGISTRY_URL);
+        },
+
+        async syncFrom(registryUrl) {
             try {
-                console.log("Fetching registry from:", REGISTRY_URL);
-                const response = await fetch(REGISTRY_URL, { cache: "no-store" });
+                console.log("Fetching registry from:", registryUrl);
+                const base = new URL(registryUrl, window.location.href);
+                const response = await fetch(base.href, { cache: "no-store" });
                 if (!response.ok) throw new Error(`Network error: ${response.status}`);
                 const data = await response.json();
 
@@ -298,7 +431,7 @@
                     }
                     else if (item.url) {
                         try {
-                            const pRes = await fetch(item.url, { cache: "no-store" });
+                            const pRes = await fetch(new URL(item.url, base).href, { cache: "no-store" });
                             if (pRes.ok) {
                                 const paper = await pRes.json();
                                 if (paper.id && paper.questions && Array.isArray(paper.questions)) {
@@ -334,6 +467,15 @@
             }
         },
 
+        async updateAttempt(attempt) {
+            try {
+                return await SimpleDB.put('attempts', attempt);
+            } catch (e) {
+                console.error("DB Update Failed", e);
+                return null;
+            }
+        },
+
         async getAttemptsByPaper(paperId) {
             return await SimpleDB.getAllFromIndex('attempts', 'paperId', paperId);
         },
@@ -346,11 +488,20 @@
 
     // --- 4. COMPONENTS ---
 
-    const Timer = ({ duration, onTimeUp, isActive }) => {
+    const formatClock = (sec) => {
+        const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+        const pad = (n) => n.toString().padStart(2, '0');
+        return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+    };
+
+    const Timer = ({ duration, onTimeUp, isActive, onTick }) => {
         const [timeLeft, setTimeLeft] = useState(duration);
         const savedCallback = useRef(onTimeUp);
+        const tickRef = useRef(onTick);
 
         useEffect(() => { savedCallback.current = onTimeUp; }, [onTimeUp]);
+        useEffect(() => { tickRef.current = onTick; }, [onTick]);
+        useEffect(() => { if (tickRef.current) tickRef.current(timeLeft); }, [timeLeft]);
 
         useEffect(() => {
             if (!isActive) return;
@@ -367,14 +518,13 @@
             return () => clearInterval(interval);
         }, [isActive]);
 
-        const mins = Math.floor(timeLeft / 60);
-        const secs = timeLeft % 60;
         const isUrgent = timeLeft < 60;
+        const isWarning = timeLeft < 600;
 
         return (
-            <div className={`flex items-center gap-2 font-mono text-lg md:text-xl font-bold px-2 py-1 md:px-4 md:py-2 rounded-lg border ${isUrgent ? 'bg-red-50 text-red-600 border-red-200 animate-pulse' : 'bg-blue-50 text-blue-700 border-blue-200'}`}>
+            <div title={isWarning && !isUrgent ? 'Less than 10 minutes left' : ''} className={`flex items-center gap-2 font-mono text-lg md:text-xl font-bold px-2 py-1 md:px-4 md:py-2 rounded-lg border ${isUrgent ? 'bg-red-50 text-red-600 border-red-200 animate-pulse' : isWarning ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-blue-50 text-blue-700 border-blue-200'}`}>
                 <Icon name="clock" className="w-4 h-4 md:w-5 md:h-5" />
-                {mins.toString().padStart(2, '0')}:{secs.toString().padStart(2, '0')}
+                {formatClock(timeLeft)}
             </div>
         );
     };
@@ -458,7 +608,7 @@
         );
     };
 
-    const AttemptsView = ({ paperId, onBack, onNewAttempt }) => {
+    const AttemptsView = ({ paperId, onBack, onNewAttempt, onOpenAttempt }) => {
         const [attempts, setAttempts] = useState([]);
         const [loading, setLoading] = useState(true);
         const [paperTitle, setPaperTitle] = useState("");
@@ -514,22 +664,28 @@
                         </div>
                         <div className="divide-y divide-slate-100">
                             {attempts.map((attempt) => (
-                                <div key={attempt.id} className="grid grid-cols-4 p-4 hover:bg-slate-50 transition items-center">
+                                <div key={attempt.id} onClick={() => attempt.answers && onOpenAttempt(attempt)} title={attempt.answers ? 'Open to review / grade' : ''} className={`grid grid-cols-4 p-4 hover:bg-slate-50 transition items-center ${attempt.answers ? 'cursor-pointer' : ''}`}>
                                     <div className="col-span-2">
                                         <div className="font-medium text-slate-800 text-sm md:text-base">
                                             {new Date(attempt.timestamp).toLocaleDateString(undefined, { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}
                                         </div>
                                         <div className="text-xs text-slate-500">
                                             {new Date(attempt.timestamp).toLocaleTimeString()}
+                                            {attempt.answers && <span className="ml-2 text-blue-600 font-medium">Review →</span>}
                                         </div>
                                     </div>
                                     <div className="text-center">
                                         <div className="text-lg md:text-xl font-bold text-slate-800">{attempt.stats.percentage}%</div>
-                                        <div className="text-xs text-slate-500 hidden md:block">{attempt.stats.correct}/{attempt.stats.total} Correct</div>
-                                        <div className="text-xs text-slate-500 md:hidden">{attempt.stats.correct}/{attempt.stats.total}</div>
+                                        {attempt.stats.totalMarks !== undefined ? (
+                                            <div className="text-xs text-slate-500">{fmt(attempt.stats.earned)}/{attempt.stats.totalMarks} marks</div>
+                                        ) : (
+                                            <div className="text-xs text-slate-500">{attempt.stats.correct}/{attempt.stats.total} Correct</div>
+                                        )}
                                     </div>
                                     <div className="text-center flex justify-center">
-                                        {attempt.stats.percentage >= 70 ? (
+                                        {attempt.stats.pending > 0 ? (
+                                            <span className="px-2 py-1 md:px-3 bg-violet-100 text-violet-800 rounded-full text-xs font-bold">Needs grading</span>
+                                        ) : attempt.stats.percentage >= 70 ? (
                                             <span className="px-2 py-1 md:px-3 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold">Passed</span>
                                         ) : (
                                             <span className="px-2 py-1 md:px-3 bg-red-100 text-red-800 rounded-full text-xs font-bold">Failed</span>
@@ -549,15 +705,15 @@
         );
     };
 
-    const HomeView = ({ onSelectPaper, onViewAttempts, onAdmin }) => {
+    const HomeView = ({ onSelectPaper, onViewAttempts, onAdmin, onPrint }) => {
         const [papers, setPapers] = useState([]);
         const [loading, setLoading] = useState(true);
         const [searchTerm, setSearchTerm] = useState("");
         const [activeTab, setActiveTab] = useState("new"); // 'new' | 'attempted'
         const [stats, setStats] = useState({ newCount: 0, attemptedCount: 0 });
 
-        const loadData = useCallback(async () => {
-            setLoading(true);
+        const loadData = useCallback(async (silent = false) => {
+            if (!silent) setLoading(true);
             try {
                 // Fetch Papers AND All Attempts to calculate status
                 const [allPapers, allAttempts] = await Promise.all([
@@ -592,16 +748,18 @@
         }, []);
 
         useEffect(() => {
-            // Initial Load
-            loadData();
+            (async () => {
+                // Bundled (offline) papers first, so they are always fresh.
+                await QuizService.syncLocal();
+                await loadData();
 
-            // Silent Sync from Registry
-            QuizService.syncRegistry().then(result => {
+                // Silent Sync from remote Registry
+                const result = await QuizService.syncRegistry();
                 if (result.success && result.count > 0) {
                     console.log("Registry sync complete, reloading papers...");
-                    loadData();
+                    loadData(true);
                 }
-            });
+            })();
         }, [loadData]);
 
         // Filter Logic based on Search AND Active Tab
@@ -681,6 +839,10 @@
                                 <div className="flex items-center gap-4 text-xs font-medium text-slate-400 mb-6">
                                     <span className="flex items-center gap-1"><Icon name="clock" className="w-3 h-3" /> {paper.durationMinutes} mins</span>
                                     <span className="flex items-center gap-1"><Icon name="book-open" className="w-3 h-3" /> {paper.questions.length} Qs</span>
+                                    {paper.questions.some(q => qType(q) !== 'mcq' || getMarks(q) !== 1) && (
+                                        <span className="flex items-center gap-1"><Icon name="file-text" className="w-3 h-3" /> {totalMarksOf(paper)} marks</span>
+                                    )}
+                                    <button onClick={() => onPrint(paper.id)} className="ml-auto text-slate-500 hover:text-blue-600 underline underline-offset-2">Print paper</button>
                                 </div>
                             </div>
                             <div className={`grid gap-3 ${paper.attemptCount > 0 ? 'grid-cols-2' : 'grid-cols-1'}`}>
@@ -713,97 +875,271 @@
         );
     };
 
-    const QuizTaker = ({ paper, onSubmit }) => {
-        const [answers, setAnswers] = useState({});
+    // --- Shared question pieces ---
+
+    const Diagram = ({ svg, caption, className = "max-h-[360px]" }) => {
+        if (!svg) return null;
+        // Rendered as an <img> so diagram markup can never run scripts.
+        const src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        return (
+            <figure className="my-4 flex flex-col items-center">
+                <img src={src} alt={caption || 'Diagram'} className={`max-w-full w-auto border border-slate-200 rounded-lg bg-white ${className}`} />
+                {caption && <figcaption className="text-xs md:text-sm text-slate-500 mt-2 italic">{caption}</figcaption>}
+            </figure>
+        );
+    };
+
+    const QuestionPrompt = ({ paper, q, compact = false }) => {
+        const passage = q.passageId && paper.passages ? paper.passages[q.passageId] : null;
+        const type = qType(q);
+        const multi = type === 'mcq' && q.correctIndices.length > 1;
+        return (
+            <div className="mb-4 md:mb-6">
+                <div className="flex flex-wrap items-center gap-2 mb-3 text-[10px] md:text-xs font-bold uppercase tracking-wider">
+                    {sectionTitle(paper, q) && <span className="text-slate-500">{sectionTitle(paper, q)}</span>}
+                    <span className="bg-slate-100 text-slate-600 px-2 py-1 rounded">{multi ? 'Multiple selection' : TYPE_LABELS[type]}</span>
+                    <span className="bg-amber-50 text-amber-700 px-2 py-1 rounded">{fmt(getMarks(q))} {getMarks(q) === 1 ? 'mark' : 'marks'}</span>
+                </div>
+                {passage && (
+                    <div className="mb-4 p-4 bg-amber-50 border border-amber-200 rounded-lg max-h-72 overflow-y-auto">
+                        {passage.title && <div className="font-bold text-amber-900 mb-2">{passage.title}</div>}
+                        <p className="text-slate-800 leading-relaxed md:text-lg whitespace-pre-line">{passage.text}</p>
+                    </div>
+                )}
+                <h3 className={`${compact ? 'text-lg md:text-xl' : 'text-lg md:text-2xl'} font-semibold text-slate-900 leading-snug md:leading-relaxed whitespace-pre-line`}>{q.text}</h3>
+                <Diagram svg={q.diagram} caption={q.diagramCaption} />
+                {q.image && <img src={q.image} alt="" className="max-w-full max-h-[360px] mx-auto my-4 rounded-lg border" />}
+            </div>
+        );
+    };
+
+    const AnswerArea = ({ q, value, onChange }) => {
+        const type = qType(q);
+
+        if (type === 'short') {
+            return (
+                <div className="flex items-center gap-3 max-w-md">
+                    {q.unit === '₹' && <span className="text-lg font-bold text-slate-600">₹</span>}
+                    <input type="text" value={value || ''} onChange={e => onChange(e.target.value)} placeholder="Type your answer"
+                           className="flex-1 border-2 border-slate-200 focus:border-blue-500 focus:outline-none rounded-lg px-4 py-3 text-lg" />
+                    {q.unit && q.unit !== '₹' && <span className="text-lg font-medium text-slate-600">{q.unit}</span>}
+                </div>
+            );
+        }
+
+        if (type === 'label') {
+            const v = value || {};
+            return (
+                <div className="grid sm:grid-cols-2 gap-3">
+                    {(q.labels || []).map(l => (
+                        <label key={l.n} className="flex items-center gap-3">
+                            <span className="w-8 h-8 shrink-0 rounded-full border-2 border-slate-700 flex items-center justify-center font-bold text-slate-800">{l.n}</span>
+                            <input type="text" value={v[l.n] || ''} onChange={e => onChange({ ...v, [l.n]: e.target.value })} placeholder={`Name of part ${l.n}`}
+                                   className="flex-1 border-2 border-slate-200 focus:border-blue-500 focus:outline-none rounded-lg px-3 py-2 text-base md:text-lg" />
+                        </label>
+                    ))}
+                </div>
+            );
+        }
+
+        if (type === 'subjective') {
+            const v = value || {};
+            return (
+                <div className="flex flex-col gap-3">
+                    <textarea value={v.text || ''} onChange={e => onChange({ ...v, text: e.target.value })} disabled={v.onPaper}
+                              placeholder={v.onPaper ? 'Answer written on paper.' : 'Write your answer here. Show your working for maths.'}
+                              className="w-full min-h-[220px] border-2 border-slate-200 focus:border-blue-500 focus:outline-none rounded-lg p-4 text-base md:text-lg leading-relaxed disabled:bg-slate-50" />
+                    <label className="flex items-center gap-2 text-sm text-slate-600 select-none cursor-pointer w-fit">
+                        <input type="checkbox" checked={!!v.onPaper} onChange={e => onChange({ ...v, onPaper: e.target.checked })} className="w-4 h-4" />
+                        I wrote my answer on paper
+                    </label>
+                </div>
+            );
+        }
+
+        const multi = q.correctIndices.length > 1;
+        const selected = value || [];
+        const toggle = (idx) => {
+            if (multi) onChange(selected.includes(idx) ? selected.filter(i => i !== idx) : [...selected, idx]);
+            else onChange([idx]);
+        };
+        return (
+            <div className="space-y-2 md:space-y-3">
+                {q.options.map((opt, idx) => {
+                    const isSelected = selected.includes(idx);
+                    return (
+                        <label key={idx} className={`flex items-start p-3 md:p-4 rounded-lg border-2 cursor-pointer transition select-none ${isSelected ? 'border-blue-500 bg-blue-50' : 'border-slate-100 hover:border-slate-300 hover:bg-slate-50'}`}>
+                            <div className={`w-5 h-5 md:w-6 md:h-6 flex-shrink-0 mt-0.5 flex items-center justify-center border transition ${isSelected ? 'bg-blue-500 border-blue-500 text-white' : 'bg-white border-slate-300'} ${multi ? 'rounded' : 'rounded-full'}`}>
+                                {isSelected && <Icon name="check" className="w-3 h-3 md:w-4 md:h-4" />}
+                            </div>
+                            <input type={multi ? "checkbox" : "radio"} name={`q-${q.id}`} className="hidden" checked={isSelected} onChange={() => toggle(idx)} />
+                            <span className={`ml-3 md:ml-4 text-sm md:text-lg leading-snug ${isSelected ? 'text-blue-900 font-medium' : 'text-slate-700'}`}>{opt}</span>
+                        </label>
+                    );
+                })}
+            </div>
+        );
+    };
+
+    // --- Start / instructions screen ---
+
+    const StartView = ({ paper, onStart, onBack }) => {
+        const saved = useMemo(() => Progress.load(paper.id), [paper.id]);
+        const savedCount = saved ? paper.questions.filter(q => isAttemptedAnswer(q, (saved.answers || {})[q.id])).length : 0;
+        const groups = groupQuestions(paper);
+        const hasSections = groups.length > 1 || (groups[0] && groups[0].title);
+
+        return (
+            <div className="max-w-3xl mx-auto p-4 md:p-6 fade-in">
+                <button onClick={onBack} className="text-slate-600 hover:text-slate-900 font-medium flex items-center gap-2 text-sm md:text-base mb-4">
+                    <Icon name="chevron-left" className="w-4 h-4" /> Back to Home
+                </button>
+                <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div className="p-6 border-b border-slate-100">
+                        <h1 className="text-2xl md:text-3xl font-extrabold text-slate-800 mb-2">{paper.title}</h1>
+                        <p className="text-slate-500">{paper.description}</p>
+                        <div className="flex flex-wrap gap-3 mt-4 text-sm font-medium">
+                            <span className="bg-blue-50 text-blue-700 px-3 py-1 rounded-full flex items-center gap-1"><Icon name="clock" className="w-4 h-4" /> {paper.durationMinutes} minutes</span>
+                            <span className="bg-slate-100 text-slate-700 px-3 py-1 rounded-full">{paper.questions.length} questions</span>
+                            <span className="bg-amber-50 text-amber-700 px-3 py-1 rounded-full">{fmt(totalMarksOf(paper))} marks</span>
+                        </div>
+                    </div>
+
+                    {hasSections && (
+                        <div className="p-6 border-b border-slate-100">
+                            <h2 className="font-bold text-slate-700 mb-3 text-sm uppercase tracking-wider">Sections</h2>
+                            <div className="divide-y divide-slate-100 border border-slate-200 rounded-lg">
+                                {groups.map(g => (
+                                    <div key={g.id} className="p-3 flex justify-between gap-4">
+                                        <div>
+                                            <div className="font-semibold text-slate-800">{g.title}</div>
+                                            {g.instructions && <div className="text-xs text-slate-500 mt-0.5">{g.instructions}</div>}
+                                        </div>
+                                        <div className="text-right text-sm shrink-0">
+                                            <div className="font-bold text-slate-800">{fmt(g.items.reduce((s, it) => s + getMarks(it.q), 0))} marks</div>
+                                            <div className="text-xs text-slate-500">{g.items.length} Qs</div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+
+                    {paper.instructions && paper.instructions.length > 0 && (
+                        <div className="p-6 border-b border-slate-100">
+                            <h2 className="font-bold text-slate-700 mb-3 text-sm uppercase tracking-wider">Instructions</h2>
+                            <ol className="list-decimal pl-5 space-y-1.5 text-slate-700">
+                                {paper.instructions.map((ins, i) => <li key={i}>{ins}</li>)}
+                            </ol>
+                        </div>
+                    )}
+
+                    <div className="p-6 bg-slate-50 flex flex-col sm:flex-row gap-3 sm:justify-end">
+                        {saved ? (
+                            <>
+                                <div className="text-sm text-slate-600 sm:mr-auto self-center">
+                                    Unfinished attempt: <b>{savedCount}</b> answered, <b>{formatClock(Math.max(0, saved.remaining || 0))}</b> left.
+                                </div>
+                                <button onClick={() => { if (confirm('Discard the saved answers and start again?')) onStart(false); }} className="px-5 py-2.5 border border-slate-300 bg-white rounded-lg font-medium hover:bg-slate-100">Start fresh</button>
+                                <button onClick={() => onStart(true)} className="px-6 py-2.5 bg-blue-600 text-white rounded-lg font-bold hover:bg-blue-700 flex items-center justify-center gap-2"><Icon name="play" className="w-4 h-4" /> Resume</button>
+                            </>
+                        ) : (
+                            <button onClick={() => onStart(false)} className="px-8 py-3 bg-blue-600 text-white rounded-lg font-bold hover:bg-blue-700 flex items-center justify-center gap-2 text-lg"><Icon name="play" className="w-5 h-5" /> Start Test</button>
+                        )}
+                    </div>
+                </div>
+            </div>
+        );
+    };
+
+    // --- Test taking ---
+
+    const QuizTaker = ({ paper, initialAnswers, initialRemaining, onSubmit }) => {
+        const [answers, setAnswers] = useState(initialAnswers || {});
         const [currentQIndex, setCurrentQIndex] = useState(0);
         const [showConfirm, setShowConfirm] = useState(false);
+        const answersRef = useRef(answers);
+        const remainingRef = useRef(initialRemaining);
+        const submittedRef = useRef(false);
+        const mainRef = useRef(null);
 
+        const groups = useMemo(() => groupQuestions(paper), [paper]);
         const currentQ = paper.questions[currentQIndex];
         const isLastQuestion = currentQIndex === paper.questions.length - 1;
 
-        const handleOptionToggle = (qId, optionIdx, isMulti) => {
-            setAnswers(prev => {
-                const currentSelection = prev[qId] || [];
-                if (isMulti) {
-                    return currentSelection.includes(optionIdx)
-                        ? { ...prev, [qId]: currentSelection.filter(i => i !== optionIdx) }
-                        : { ...prev, [qId]: [...currentSelection, optionIdx] };
-                }
-                return { ...prev, [qId]: [optionIdx] };
-            });
-        };
+        const persist = useCallback(() => {
+            if (submittedRef.current) return;
+            Progress.save(paper.id, { answers: answersRef.current, remaining: remainingRef.current, savedAt: Date.now() });
+        }, [paper.id]);
 
-        const isAnswered = (idx) => {
-            const q = paper.questions[idx];
-            return answers[q.id] && answers[q.id].length > 0;
-        };
+        useEffect(() => { answersRef.current = answers; persist(); }, [answers, persist]);
+        useEffect(() => { if (mainRef.current) mainRef.current.scrollTop = 0; }, [currentQIndex]);
 
-        const handleSubmitClick = () => {
-            setShowConfirm(true);
-        };
+        const handleTick = useCallback((t) => {
+            remainingRef.current = t;
+            if (t % 5 === 0) persist();
+        }, [persist]);
+
+        const doSubmit = useCallback(() => {
+            if (submittedRef.current) return;
+            submittedRef.current = true;
+            onSubmit(answersRef.current);
+        }, [onSubmit]);
+
+        const setAnswer = (qId, value) => setAnswers(prev => ({ ...prev, [qId]: value }));
+        const isAnswered = (idx) => isAttemptedAnswer(paper.questions[idx], answers[paper.questions[idx].id]);
+        const answeredCount = paper.questions.filter((_, i) => isAnswered(i)).length;
 
         return (
-            <div className="max-w-5xl mx-auto p-2 md:p-6 h-screen flex flex-col fade-in relative">
+            <div className="max-w-6xl mx-auto p-2 md:p-6 h-screen flex flex-col fade-in relative">
                 {showConfirm && (
                     <div className="absolute inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center rounded-xl">
                         <div className="bg-white p-6 rounded-xl shadow-2xl max-w-sm w-full text-center m-4">
-                            <h3 className="text-xl font-bold mb-2">Submit Quiz?</h3>
-                            <p className="text-slate-500 mb-6">You have answered {Object.keys(answers).length} out of {paper.questions.length} questions.</p>
+                            <h3 className="text-xl font-bold mb-2">Submit Test?</h3>
+                            <p className="text-slate-500 mb-6">You have answered {answeredCount} out of {paper.questions.length} questions.
+                                {answeredCount < paper.questions.length && <><br /><span className="text-amber-600 font-medium">{paper.questions.length - answeredCount} still unanswered.</span></>}
+                            </p>
                             <div className="flex gap-3 justify-center">
                                 <button onClick={() => setShowConfirm(false)} className="px-4 py-2 border rounded-lg hover:bg-slate-50 font-medium">Cancel</button>
-                                <button onClick={() => onSubmit(answers)} className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium">Yes, Submit</button>
+                                <button onClick={doSubmit} className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium">Yes, Submit</button>
                             </div>
                         </div>
                     </div>
                 )}
 
-                {/* Compact Header for Mobile */}
-                <header className="flex justify-between items-center mb-3 md:mb-6 bg-white p-2 md:p-4 rounded-xl shadow-sm border border-slate-200 shrink-0">
+                <header className="flex justify-between items-center mb-3 md:mb-6 bg-white p-2 md:p-4 rounded-xl shadow-sm border border-slate-200 shrink-0 gap-2">
                     <div className="min-w-0 pr-2">
                         <h2 className="text-sm md:text-lg font-bold text-slate-800 truncate">{paper.title}</h2>
-                        <span className="text-xs md:text-sm text-slate-500">Q {currentQIndex + 1} of {paper.questions.length}</span>
+                        <div className="flex items-center gap-2 text-xs md:text-sm text-slate-500">
+                            <span>Q {currentQIndex + 1} of {paper.questions.length}</span>
+                            <select value={currentQIndex} onChange={e => setCurrentQIndex(Number(e.target.value))} className="md:hidden border border-slate-200 rounded px-1 py-0.5 bg-white text-slate-700">
+                                {paper.questions.map((q, i) => <option key={q.id} value={i}>{i + 1}{isAnswered(i) ? ' ✓' : ''}</option>)}
+                            </select>
+                        </div>
                     </div>
                     <div className="flex items-center gap-2 md:gap-4 shrink-0">
-                        <Timer duration={paper.durationMinutes * 60} isActive={true} onTimeUp={() => onSubmit(answers)} />
-                        <button onClick={handleSubmitClick} className="bg-slate-900 hover:bg-slate-800 text-white px-3 py-1 md:px-5 md:py-2 text-sm md:text-base rounded-lg font-medium transition">
+                        <Timer duration={initialRemaining} isActive={true} onTimeUp={doSubmit} onTick={handleTick} />
+                        <button onClick={() => setShowConfirm(true)} className="bg-slate-900 hover:bg-slate-800 text-white px-3 py-1 md:px-5 md:py-2 text-sm md:text-base rounded-lg font-medium transition">
                             Submit
                         </button>
                     </div>
                 </header>
 
                 <div className="flex-1 flex gap-6 overflow-hidden min-h-0">
-                    <main className="flex-1 overflow-y-auto bg-white rounded-xl shadow-sm border border-slate-200 p-4 md:p-8 flex flex-col">
-                        <div className="mb-4 md:mb-6">
-                            <h3 className="text-lg md:text-2xl font-semibold text-slate-900 leading-snug md:leading-relaxed">{currentQ.text}</h3>
-                            {currentQ.correctIndices.length > 1 && (
-                                <span className="inline-block mt-2 text-[10px] md:text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2 py-1 rounded">Multiple Selection</span>
-                            )}
+                    <main className="flex-1 bg-white rounded-xl shadow-sm border border-slate-200 flex flex-col min-h-0">
+                        <div ref={mainRef} className="flex-1 overflow-y-auto p-4 md:p-8">
+                            <QuestionPrompt paper={paper} q={currentQ} />
+                            <AnswerArea key={currentQ.id} q={currentQ} value={answers[currentQ.id]} onChange={(v) => setAnswer(currentQ.id, v)} />
                         </div>
 
-                        <div className="space-y-2 md:space-y-3 flex-1 overflow-y-auto">
-                            {currentQ.options.map((opt, idx) => {
-                                const isSelected = answers[currentQ.id]?.includes(idx);
-                                return (
-                                    <label key={idx} className={`flex items-start p-3 md:p-4 rounded-lg border-2 cursor-pointer transition select-none ${isSelected ? 'border-blue-500 bg-blue-50' : 'border-slate-100 hover:border-slate-300 hover:bg-slate-50'}`}>
-                                        <div className={`w-5 h-5 md:w-6 md:h-6 flex-shrink-0 mt-0.5 rounded flex items-center justify-center border transition ${isSelected ? 'bg-blue-500 border-blue-500 text-white' : 'bg-white border-slate-300'} ${currentQ.correctIndices.length === 1 && 'rounded-full'}`}>
-                                            {isSelected && <Icon name="check" className="w-3 h-3 md:w-4 md:h-4" />}
-                                        </div>
-                                        <input type={currentQ.correctIndices.length > 1 ? "checkbox" : "radio"} name={`q-${currentQ.id}`} className="hidden" checked={isSelected || false} onChange={() => handleOptionToggle(currentQ.id, idx, currentQ.correctIndices.length > 1)} />
-                                        <span className={`ml-3 md:ml-4 text-sm md:text-lg leading-snug ${isSelected ? 'text-blue-900 font-medium' : 'text-slate-700'}`}>{opt}</span>
-                                    </label>
-                                );
-                            })}
-                        </div>
-
-                        {/* Compact Footer Action Bar */}
-                        <div className="mt-4 md:mt-10 pt-4 md:pt-6 border-t border-slate-100 flex justify-between items-center shrink-0">
+                        <div className="p-3 md:p-5 border-t border-slate-100 flex justify-between items-center shrink-0">
                             <button disabled={currentQIndex === 0} onClick={() => setCurrentQIndex(i => i - 1)} className="px-3 py-2 md:px-4 md:py-2 text-sm md:text-base text-slate-600 disabled:opacity-30 hover:bg-slate-100 rounded-lg flex items-center gap-2">
                                 <Icon name="chevron-left" className="w-4 h-4 md:w-5 md:h-5" /> Prev
                             </button>
 
                             {isLastQuestion ? (
-                                <button onClick={handleSubmitClick} className="px-4 py-2 md:px-6 md:py-2 bg-green-600 text-white hover:bg-green-700 rounded-lg flex items-center gap-2 font-bold shadow-md transform hover:scale-105 transition text-sm md:text-base">
-                                    Submit Quiz <Icon name="check" className="w-4 h-4 md:w-5 md:h-5" />
+                                <button onClick={() => setShowConfirm(true)} className="px-4 py-2 md:px-6 md:py-2 bg-green-600 text-white hover:bg-green-700 rounded-lg flex items-center gap-2 font-bold shadow-md transform hover:scale-105 transition text-sm md:text-base">
+                                    Submit Test <Icon name="check" className="w-4 h-4 md:w-5 md:h-5" />
                                 </button>
                             ) : (
                                 <button onClick={() => setCurrentQIndex(i => i + 1)} className="px-3 py-2 md:px-4 md:py-2 bg-blue-600 text-white hover:bg-blue-700 rounded-lg flex items-center gap-2 shadow-sm text-sm md:text-base">
@@ -813,16 +1149,24 @@
                         </div>
                     </main>
 
-                    <aside className="w-64 hidden md:flex flex-col bg-white rounded-xl shadow-sm border border-slate-200 p-4">
-                        <h4 className="font-bold text-slate-700 mb-4 text-sm uppercase tracking-wider">Question Map</h4>
-                        <div className="grid grid-cols-4 gap-2 content-start overflow-y-auto">
-                            {paper.questions.map((q, idx) => (
-                                <button key={q.id} onClick={() => setCurrentQIndex(idx)} className={`h-10 rounded-lg font-medium text-sm transition ${currentQIndex === idx ? 'ring-2 ring-blue-500 ring-offset-2 bg-blue-100 text-blue-700' : isAnswered(idx) ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'}`}>
-                                    {idx + 1}
-                                </button>
+                    <aside className="w-64 hidden md:flex flex-col bg-white rounded-xl shadow-sm border border-slate-200 p-4 min-h-0">
+                        <h4 className="font-bold text-slate-700 mb-1 text-sm uppercase tracking-wider">Question Map</h4>
+                        <div className="text-xs text-slate-500 mb-3">{answeredCount}/{paper.questions.length} answered</div>
+                        <div className="overflow-y-auto pr-1 flex-1">
+                            {groups.map(g => (
+                                <div key={g.id} className="mb-4">
+                                    {g.title && <div className="text-[11px] font-bold uppercase tracking-wide text-slate-500 mb-1.5">{g.title}</div>}
+                                    <div className="grid grid-cols-5 gap-1.5">
+                                        {g.items.map(({ q, idx }) => (
+                                            <button key={q.id} onClick={() => setCurrentQIndex(idx)} title={TYPE_LABELS[qType(q)]} className={`h-9 rounded-lg font-medium text-sm transition ${currentQIndex === idx ? 'ring-2 ring-blue-500 ring-offset-2 bg-blue-100 text-blue-700' : isAnswered(idx) ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'}`}>
+                                                {idx + 1}
+                                            </button>
+                                        ))}
+                                    </div>
+                                </div>
                             ))}
                         </div>
-                        <div className="mt-auto pt-4 text-xs text-slate-400 flex flex-col gap-2">
+                        <div className="pt-3 border-t border-slate-100 text-xs text-slate-400 flex flex-col gap-2">
                             <div className="flex items-center gap-2"><div className="w-3 h-3 bg-blue-600 rounded"></div> Answered</div>
                             <div className="flex items-center gap-2"><div className="w-3 h-3 bg-slate-100 rounded"></div> Pending</div>
                             <div className="flex items-center gap-2"><div className="w-3 h-3 bg-blue-100 border border-blue-500 rounded"></div> Current</div>
@@ -833,49 +1177,179 @@
         );
     };
 
-    const ResultView = ({ paper, userAnswers, onHome }) => {
-        const [activeQIndex, setActiveQIndex] = useState(0);
+    // --- Results & grading ---
 
-        const stats = useMemo(() => calculateStats(paper, userAnswers), [paper, userAnswers]);
+    const STATUS_STYLE = {
+        correct: { box: 'bg-emerald-50 border-emerald-100', icon: 'check-circle', iconColor: 'text-emerald-600', label: 'Correct', map: 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200 border-emerald-300' },
+        partial: { box: 'bg-amber-50 border-amber-100', icon: 'alert-circle', iconColor: 'text-amber-600', label: 'Partly correct', map: 'bg-amber-100 text-amber-700 hover:bg-amber-200 border-amber-300' },
+        wrong: { box: 'bg-red-50 border-red-100', icon: 'x-circle', iconColor: 'text-red-600', label: 'Wrong', map: 'bg-red-100 text-red-700 hover:bg-red-200 border-red-300' },
+        pending: { box: 'bg-violet-50 border-violet-100', icon: 'file-text', iconColor: 'text-violet-600', label: 'Needs grading', map: 'bg-violet-100 text-violet-700 hover:bg-violet-200 border-violet-300' },
+        skipped: { box: 'bg-slate-50 border-slate-100', icon: 'alert-circle', iconColor: 'text-slate-400', label: 'Unattempted', map: 'bg-slate-100 text-slate-500 hover:bg-slate-200 border-slate-200' },
+    };
 
-        const getQuestionStatus = (q) => {
-            const uAns = userAnswers[q.id] || [];
-            if (uAns.length === 0) return 'skipped';
-            const sortedU = [...uAns].sort();
-            const sortedC = [...q.correctIndices].sort();
-            return JSON.stringify(sortedU) === JSON.stringify(sortedC) ? 'correct' : 'wrong';
+    const GradeBox = ({ q, grade, value, onChange }) => {
+        const [draft, setDraft] = useState(value ?? '');
+        useEffect(() => { setDraft(value ?? ''); }, [value, q.id]);
+        const commit = (v) => {
+            if (v === '' || v === null) return onChange(undefined);
+            const n = Math.max(0, Math.min(grade.max, Number(v)));
+            if (!isNaN(n)) onChange(n);
         };
+        return (
+            <div className="mb-6 p-4 rounded-lg border-2 border-violet-200 bg-violet-50/50 flex flex-wrap items-center gap-3">
+                <div className="font-bold text-violet-900">Marks awarded</div>
+                <input type="number" min="0" max={grade.max} step="0.5" value={draft}
+                       placeholder={grade.auto !== null ? fmt(grade.auto) : '—'}
+                       onChange={e => { setDraft(e.target.value); commit(e.target.value); }}
+                       className="w-24 border-2 border-violet-300 rounded-lg px-3 py-1.5 text-lg font-bold text-center focus:outline-none focus:border-violet-500 bg-white" />
+                <span className="text-violet-900 font-medium">/ {fmt(grade.max)}</span>
+                <div className="flex gap-1">
+                    {[0, grade.max / 2, grade.max].map(v => (
+                        <button key={v} onClick={() => commit(v)} className="px-2 py-1 text-xs rounded border border-violet-300 bg-white hover:bg-violet-100 text-violet-800">{fmt(v)}</button>
+                    ))}
+                </div>
+                <div className="text-xs text-violet-700 w-full">
+                    {grade.auto !== null
+                        ? (grade.manual ? <>Auto-check gave {fmt(grade.auto)}. <button className="underline" onClick={() => onChange(undefined)}>Use auto marks</button></> : <>Auto-checked. Change it if the answer deserves more or fewer marks (e.g. spelling).</>)
+                        : 'Read the answer, compare with the model answer below, and enter marks.'}
+                </div>
+            </div>
+        );
+    };
+
+    const ResultDetail = ({ paper, q, ans, grade }) => {
+        const type = qType(q);
+
+        if (type === 'mcq') {
+            return (
+                <div className="space-y-2 md:space-y-3 mb-6 md:mb-8">
+                    {q.options.map((opt, idx) => {
+                        const isSelected = (ans || []).includes(idx);
+                        const isCorrect = q.correctIndices.includes(idx);
+                        let cls = "p-3 md:p-4 rounded-lg border flex justify-between items-center text-sm md:text-base ";
+                        if (isCorrect) cls += "bg-emerald-50 border-emerald-500 text-emerald-900 font-medium";
+                        else if (isSelected) cls += "bg-red-50 border-red-400 text-red-900";
+                        else cls += "bg-white border-slate-200 text-slate-500 opacity-70";
+                        return (
+                            <div key={idx} className={cls}>
+                                <span>{opt}</span>
+                                {isCorrect && <span className="text-[10px] md:text-xs bg-emerald-200 text-emerald-800 px-2 py-1 rounded font-bold ml-2">CORRECT</span>}
+                                {isSelected && !isCorrect && <span className="text-[10px] md:text-xs bg-red-200 text-red-800 px-2 py-1 rounded font-bold ml-2">YOURS</span>}
+                            </div>
+                        );
+                    })}
+                </div>
+            );
+        }
+
+        if (type === 'short') {
+            return (
+                <div className="grid sm:grid-cols-2 gap-3 mb-6">
+                    <div className={`p-4 rounded-lg border ${grade.auto ? 'bg-emerald-50 border-emerald-300' : 'bg-red-50 border-red-200'}`}>
+                        <div className="text-xs font-bold uppercase text-slate-500 mb-1">Your answer</div>
+                        <div className="text-lg font-medium text-slate-900">{ans ? `${ans}${q.unit && q.unit !== '₹' && !String(ans).includes(q.unit) ? ' ' + q.unit : ''}` : <span className="text-slate-400 italic">Not answered</span>}</div>
+                    </div>
+                    <div className="p-4 rounded-lg border bg-emerald-50 border-emerald-300">
+                        <div className="text-xs font-bold uppercase text-emerald-700 mb-1">Correct answer</div>
+                        <div className="text-lg font-bold text-emerald-900">{shortAnswerText(q)}</div>
+                    </div>
+                </div>
+            );
+        }
+
+        if (type === 'label') {
+            return (
+                <div className="mb-6 border border-slate-200 rounded-lg overflow-hidden">
+                    <div className="grid grid-cols-[3rem_1fr_1fr_2.5rem] bg-slate-50 text-xs font-bold uppercase text-slate-500 p-2 border-b">
+                        <div>#</div><div>Your answer</div><div>Correct</div><div></div>
+                    </div>
+                    {grade.labelResults.map(r => (
+                        <div key={r.n} className={`grid grid-cols-[3rem_1fr_1fr_2.5rem] p-2 border-b last:border-b-0 items-center text-sm md:text-base ${r.ok ? 'bg-emerald-50/50' : 'bg-red-50/40'}`}>
+                            <div className="font-bold">{r.n}</div>
+                            <div className={r.given ? 'text-slate-900' : 'text-slate-400 italic'}>{r.given || 'blank'}</div>
+                            <div className="font-medium text-emerald-800">{r.answer}</div>
+                            <div>{r.ok ? <Icon name="check-circle" className="w-5 h-5 text-emerald-600" /> : <Icon name="x-circle" className="w-5 h-5 text-red-500" />}</div>
+                        </div>
+                    ))}
+                </div>
+            );
+        }
+
+        // subjective
+        const v = ans || {};
+        return (
+            <div className="mb-6 space-y-3">
+                <div className="p-4 rounded-lg border bg-white border-slate-300">
+                    <div className="text-xs font-bold uppercase text-slate-500 mb-2">Student's answer</div>
+                    {(v.text || '').trim()
+                        ? <div className="whitespace-pre-wrap text-slate-900 md:text-lg leading-relaxed">{v.text}</div>
+                        : <div className="text-slate-400 italic">{v.onPaper ? '' : 'Not answered'}</div>}
+                    {v.onPaper && <div className="mt-2 text-sm font-medium text-violet-700">✍️ Written on paper — check the answer sheet.</div>}
+                </div>
+                <div className="p-4 rounded-lg border bg-emerald-50 border-emerald-300">
+                    <div className="text-xs font-bold uppercase text-emerald-700 mb-2">Model answer / marking guide</div>
+                    <div className="whitespace-pre-line text-emerald-950 leading-relaxed">{q.modelAnswer}</div>
+                </div>
+            </div>
+        );
+    };
+
+    const ResultView = ({ paper, attempt, onHome }) => {
+        const [activeQIndex, setActiveQIndex] = useState(0);
+        const [manualMarks, setManualMarks] = useState(attempt.manualMarks || {});
+        const userAnswers = attempt.answers || {};
+        const firstRun = useRef(true);
+
+        const stats = useMemo(() => calculateStats(paper, userAnswers, manualMarks), [paper, userAnswers, manualMarks]);
+        const grades = useMemo(() => paper.questions.map(q => gradeQuestion(q, userAnswers[q.id], manualMarks[q.id])), [paper, userAnswers, manualMarks]);
+
+        useEffect(() => {
+            if (firstRun.current) { firstRun.current = false; return; }
+            if (attempt.id !== undefined && attempt.id !== null) {
+                QuizService.updateAttempt({ ...attempt, manualMarks, stats });
+            }
+        }, [manualMarks]);
+
+        const setMark = (qId, v) => setManualMarks(prev => {
+            const next = { ...prev };
+            if (v === undefined) delete next[qId]; else next[qId] = v;
+            return next;
+        });
 
         const activeQ = paper.questions[activeQIndex];
-        const activeStatus = getQuestionStatus(activeQ);
-
-        const correctAnswerText = activeQ.correctIndices.map(i => activeQ.options[i]).join(", ");
+        const activeGrade = grades[activeQIndex];
+        const style = STATUS_STYLE[activeGrade.status];
+        const nextPending = grades.findIndex((g, i) => g.status === 'pending' && i !== activeQIndex);
+        const correctAnswerText = qType(activeQ) === 'mcq' ? activeQ.correctIndices.map(i => activeQ.options[i]).join(", ") : null;
+        const groups = useMemo(() => groupQuestions(paper), [paper]);
 
         return (
             <div className="max-w-6xl mx-auto p-4 md:p-8 fade-in min-h-screen flex flex-col">
-                <div className="flex justify-between items-center mb-6 md:mb-8">
+                <div className="flex justify-between items-center mb-6 md:mb-8 gap-4">
                     <h1 className="text-xl md:text-2xl font-bold text-slate-800">Results: {paper.title}</h1>
-                    <button onClick={onHome} className="text-slate-600 hover:text-slate-900 font-medium flex items-center gap-2 text-sm md:text-base">
+                    <button onClick={onHome} className="text-slate-600 hover:text-slate-900 font-medium flex items-center gap-2 text-sm md:text-base shrink-0">
                         <Icon name="chevron-left" className="w-4 h-4" /> Back to Home
                     </button>
                 </div>
 
-                <div className="grid grid-cols-2 md:grid-cols-5 gap-3 md:gap-4 mb-6 md:mb-8">
+                <div className="grid grid-cols-2 md:grid-cols-5 gap-3 md:gap-4 mb-4">
                     <div className="bg-white p-3 md:p-4 rounded-xl shadow-sm border border-slate-200">
                         <div className="text-slate-500 text-xs md:text-sm font-medium mb-1">Score</div>
-                        <div className="text-2xl md:text-3xl font-bold text-slate-800">{stats.percentage}%</div>
-                    </div>
-                    <div className="bg-blue-50 p-3 md:p-4 rounded-xl border border-blue-100">
-                        <div className="text-blue-600 text-xs md:text-sm font-medium mb-1">Attempted</div>
-                        <div className="text-2xl md:text-3xl font-bold text-blue-700">{stats.attempted}</div>
+                        <div className="text-2xl md:text-3xl font-bold text-slate-800">{fmt(stats.earned)}<span className="text-base text-slate-400">/{fmt(stats.totalMarks)}</span></div>
+                        <div className="text-xs text-slate-500">{stats.percentage}%{stats.pending > 0 ? ' so far' : ''}</div>
                     </div>
                     <div className="bg-emerald-50 p-3 md:p-4 rounded-xl border border-emerald-100">
                         <div className="text-emerald-600 text-xs md:text-sm font-medium mb-1">Correct</div>
                         <div className="text-2xl md:text-3xl font-bold text-emerald-700">{stats.correct}</div>
+                        {stats.partial > 0 && <div className="text-xs text-amber-600">+{stats.partial} partly</div>}
                     </div>
                     <div className="bg-red-50 p-3 md:p-4 rounded-xl border border-red-100">
                         <div className="text-red-600 text-xs md:text-sm font-medium mb-1">Wrong</div>
                         <div className="text-2xl md:text-3xl font-bold text-red-700">{stats.wrong}</div>
+                    </div>
+                    <div className="bg-violet-50 p-3 md:p-4 rounded-xl border border-violet-100">
+                        <div className="text-violet-600 text-xs md:text-sm font-medium mb-1">To grade</div>
+                        <div className="text-2xl md:text-3xl font-bold text-violet-700">{stats.pending}</div>
                     </div>
                     <div className="bg-slate-100 p-3 md:p-4 rounded-xl border border-slate-200">
                         <div className="text-slate-500 text-xs md:text-sm font-medium mb-1">Unattempted</div>
@@ -883,56 +1357,65 @@
                     </div>
                 </div>
 
+                {stats.sections.length > 1 && (
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                        {stats.sections.map(s => (
+                            <div key={s.id} className="bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
+                                <div className="text-xs font-medium text-slate-500 truncate">{s.title}</div>
+                                <div className="flex items-baseline gap-1"><span className="text-xl font-bold text-slate-800">{fmt(s.earned)}</span><span className="text-sm text-slate-400">/ {fmt(s.max)}</span></div>
+                                <div className="h-1.5 bg-slate-100 rounded mt-1"><div className="h-1.5 bg-blue-500 rounded" style={{ width: `${s.max ? Math.min(100, s.earned / s.max * 100) : 0}%` }}></div></div>
+                            </div>
+                        ))}
+                    </div>
+                )}
+
+                {stats.pending > 0 && (
+                    <div className="mb-6 p-3 rounded-lg bg-violet-50 border border-violet-200 text-violet-900 text-sm flex flex-wrap items-center gap-3">
+                        <Icon name="file-text" className="w-5 h-5" />
+                        <span><b>{stats.pending}</b> written {stats.pending === 1 ? 'answer needs' : 'answers need'} grading by a parent/teacher. Marks are saved automatically.</span>
+                        <button onClick={() => setActiveQIndex(grades.findIndex(g => g.status === 'pending'))} className="ml-auto px-3 py-1.5 bg-violet-600 text-white rounded-lg font-medium hover:bg-violet-700">Start grading</button>
+                    </div>
+                )}
+
                 <div className="flex flex-col md:flex-row gap-6 flex-1 min-h-0">
                     <div className="flex-1 bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col min-h-[400px]">
-                        <div className={`p-4 md:p-6 border-b flex items-center gap-3 ${activeStatus === 'correct' ? 'bg-emerald-50 border-emerald-100' : activeStatus === 'wrong' ? 'bg-red-50 border-red-100' : 'bg-slate-50 border-slate-100'}`}>
-                            {activeStatus === 'correct' && <Icon name="check-circle" className="w-5 h-5 md:w-6 md:h-6 text-emerald-600" />}
-                            {activeStatus === 'wrong' && <Icon name="x-circle" className="w-5 h-5 md:w-6 md:h-6 text-red-600" />}
-                            {activeStatus === 'skipped' && <Icon name="alert-circle" className="w-5 h-5 md:w-6 md:h-6 text-slate-400" />}
-                            <span className="font-bold text-base md:text-lg capitalize text-slate-800">
-                                    Question {activeQIndex + 1}: {activeStatus === 'skipped' ? 'Unattempted' : activeStatus}
-                                </span>
+                        <div className={`p-4 md:p-6 border-b flex items-center gap-3 ${style.box}`}>
+                            <Icon name={style.icon} className={`w-5 h-5 md:w-6 md:h-6 ${style.iconColor}`} />
+                            <span className="font-bold text-base md:text-lg text-slate-800">Question {activeQIndex + 1}: {style.label}</span>
+                            <span className="ml-auto text-sm font-bold text-slate-600">{activeGrade.status === 'pending' ? '?' : fmt(activeGrade.earned)} / {fmt(activeGrade.max)}</span>
                         </div>
 
                         <div className="p-4 md:p-8 overflow-y-auto flex-1">
-                            <h3 className="text-lg md:text-xl font-semibold text-slate-900 mb-4 md:mb-6">{activeQ.text}</h3>
-                            <div className="space-y-2 md:space-y-3 mb-6 md:mb-8">
-                                {activeQ.options.map((opt, idx) => {
-                                    const isSelected = userAnswers[activeQ.id]?.includes(idx);
-                                    const isCorrect = activeQ.correctIndices.includes(idx);
-                                    let baseClass = "p-3 md:p-4 rounded-lg border flex justify-between items-center text-sm md:text-base ";
-                                    if (isCorrect) baseClass += "bg-emerald-50 border-emerald-500 text-emerald-900 font-medium";
-                                    else if (isSelected && !isCorrect) baseClass += "bg-red-50 border-red-400 text-red-900";
-                                    else baseClass += "bg-white border-slate-200 text-slate-500 opacity-70";
-                                    return (
-                                        <div key={idx} className={baseClass}>
-                                            <span>{opt}</span>
-                                            {isCorrect && <span className="text-[10px] md:text-xs bg-emerald-200 text-emerald-800 px-2 py-1 rounded font-bold ml-2">CORRECT</span>}
-                                            {isSelected && !isCorrect && <span className="text-[10px] md:text-xs bg-red-200 text-red-800 px-2 py-1 rounded font-bold ml-2">YOURS</span>}
-                                        </div>
-                                    )
-                                })}
-                            </div>
+                            <QuestionPrompt paper={paper} q={activeQ} compact />
+                            {qType(activeQ) !== 'mcq' && (
+                                <GradeBox q={activeQ} grade={activeGrade} value={manualMarks[activeQ.id]} onChange={(v) => setMark(activeQ.id, v)} />
+                            )}
+                            <ResultDetail paper={paper} q={activeQ} ans={userAnswers[activeQ.id]} grade={activeGrade} />
 
-                            <div className="bg-blue-50 rounded-lg p-4 md:p-6 border border-blue-100 text-sm md:text-base">
-                                <h4 className="flex items-center gap-2 font-bold text-blue-800 mb-2">
-                                    <Icon name="book-open" className="w-4 h-4" /> Explanation
-                                </h4>
-                                {activeStatus !== 'correct' && (
-                                    <div className="mb-3 pb-3 border-b border-blue-200">
-                                        <p className="text-xs md:text-sm font-bold text-blue-700 uppercase tracking-wide mb-1">Correct Answer</p>
-                                        <p className="text-blue-900 font-medium">{correctAnswerText}</p>
-                                    </div>
-                                )}
-                                <p className="text-blue-900 mb-4">{activeQ.explanation}</p>
-                                <div className="text-xs md:text-sm text-blue-600 pt-4 border-t border-blue-200"><strong>Hint provided:</strong> {activeQ.hint}</div>
-                            </div>
+                            {(activeQ.explanation || activeQ.hint || correctAnswerText) && (
+                                <div className="bg-blue-50 rounded-lg p-4 md:p-6 border border-blue-100 text-sm md:text-base">
+                                    <h4 className="flex items-center gap-2 font-bold text-blue-800 mb-2">
+                                        <Icon name="book-open" className="w-4 h-4" /> Explanation
+                                    </h4>
+                                    {correctAnswerText && activeGrade.status !== 'correct' && (
+                                        <div className="mb-3 pb-3 border-b border-blue-200">
+                                            <p className="text-xs md:text-sm font-bold text-blue-700 uppercase tracking-wide mb-1">Correct Answer</p>
+                                            <p className="text-blue-900 font-medium">{correctAnswerText}</p>
+                                        </div>
+                                    )}
+                                    {activeQ.explanation && <p className="text-blue-900 mb-4 whitespace-pre-line">{activeQ.explanation}</p>}
+                                    {activeQ.hint && <div className="text-xs md:text-sm text-blue-600 pt-4 border-t border-blue-200"><strong>Hint:</strong> {activeQ.hint}</div>}
+                                </div>
+                            )}
                         </div>
 
-                        <div className="p-3 md:p-4 bg-slate-50 border-t border-slate-200 flex justify-between">
+                        <div className="p-3 md:p-4 bg-slate-50 border-t border-slate-200 flex justify-between gap-2">
                             <button disabled={activeQIndex === 0} onClick={() => setActiveQIndex(i => i - 1)} className="px-3 py-2 md:px-4 md:py-2 text-slate-600 disabled:opacity-30 hover:bg-white rounded-lg flex items-center gap-2 text-sm md:text-base">
                                 <Icon name="chevron-left" className="w-4 h-4" /> Prev
                             </button>
+                            {nextPending >= 0 && (
+                                <button onClick={() => setActiveQIndex(nextPending)} className="px-3 py-2 text-violet-700 hover:bg-violet-50 rounded-lg text-sm font-medium">Next to grade →</button>
+                            )}
                             <button disabled={activeQIndex === paper.questions.length - 1} onClick={() => setActiveQIndex(i => i + 1)} className="px-3 py-2 md:px-4 md:py-2 bg-slate-800 text-white hover:bg-slate-700 rounded-lg flex items-center gap-2 disabled:opacity-50 text-sm md:text-base">
                                 Next <Icon name="chevron-right" className="w-4 h-4" />
                             </button>
@@ -941,24 +1424,23 @@
 
                     <div className="w-full md:w-72 bg-white rounded-xl shadow-sm border border-slate-200 p-4 h-fit">
                         <h4 className="font-bold text-slate-700 mb-4 text-sm uppercase tracking-wider">Question Map</h4>
-                        <div className="grid grid-cols-5 md:grid-cols-5 gap-2">
-                            {paper.questions.map((q, idx) => {
-                                const status = getQuestionStatus(q);
-                                let colorClass = "";
-                                if (status === 'correct') colorClass = "bg-emerald-100 text-emerald-700 hover:bg-emerald-200 border-emerald-300";
-                                else if (status === 'wrong') colorClass = "bg-red-100 text-red-700 hover:bg-red-200 border-red-300";
-                                else colorClass = "bg-slate-100 text-slate-500 hover:bg-slate-200 border-slate-200";
-                                if (activeQIndex === idx) colorClass += " ring-2 ring-blue-500 ring-offset-1";
-                                return (
-                                    <button key={q.id} onClick={() => setActiveQIndex(idx)} className={`h-8 md:h-10 rounded font-bold text-xs md:text-sm border transition ${colorClass}`}>
-                                        {idx + 1}
-                                    </button>
-                                );
-                            })}
-                        </div>
-                        <div className="mt-6 space-y-3 text-xs font-medium text-slate-500 border-t pt-4">
+                        {groups.map(g => (
+                            <div key={g.id} className="mb-3">
+                                {g.title && <div className="text-[11px] font-bold uppercase tracking-wide text-slate-500 mb-1.5">{g.title}</div>}
+                                <div className="grid grid-cols-6 md:grid-cols-5 gap-2">
+                                    {g.items.map(({ q, idx }) => (
+                                        <button key={q.id} onClick={() => setActiveQIndex(idx)} className={`h-8 md:h-9 rounded font-bold text-xs md:text-sm border transition ${STATUS_STYLE[grades[idx].status].map} ${activeQIndex === idx ? 'ring-2 ring-blue-500 ring-offset-1' : ''}`}>
+                                            {idx + 1}
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+                        ))}
+                        <div className="mt-4 space-y-2 text-xs font-medium text-slate-500 border-t pt-4">
                             <div className="flex items-center gap-2"><div className="w-3 h-3 bg-emerald-200 border border-emerald-400 rounded"></div> Correct</div>
+                            <div className="flex items-center gap-2"><div className="w-3 h-3 bg-amber-200 border border-amber-400 rounded"></div> Partly correct</div>
                             <div className="flex items-center gap-2"><div className="w-3 h-3 bg-red-200 border border-red-400 rounded"></div> Wrong</div>
+                            <div className="flex items-center gap-2"><div className="w-3 h-3 bg-violet-200 border border-violet-400 rounded"></div> Needs grading</div>
                             <div className="flex items-center gap-2"><div className="w-3 h-3 bg-slate-100 border border-slate-300 rounded"></div> Unattempted</div>
                         </div>
                     </div>
@@ -967,15 +1449,140 @@
         );
     };
 
+    // --- Printable paper (for pen-and-paper practice) ---
+
+    const answerKeyText = (q) => {
+        switch (qType(q)) {
+            case 'short': return shortAnswerText(q);
+            case 'label': return (q.labels || []).map(l => `${l.n}. ${l.answer}`).join('   ');
+            case 'subjective': return q.modelAnswer || '';
+            default: return q.correctIndices.map(i => `(${String.fromCharCode(97 + i)}) ${q.options[i]}`).join(', ');
+        }
+    };
+
+    const PrintView = ({ paper, onBack }) => {
+        const [showKey, setShowKey] = useState(false);
+        const groups = groupQuestions(paper);
+        const printedPassages = new Set();
+
+        return (
+            <div className="max-w-4xl mx-auto p-6 md:p-10 bg-white min-h-screen text-slate-900 print:p-0 print:max-w-none">
+                <div className="print:hidden flex flex-wrap gap-3 items-center mb-6 pb-4 border-b">
+                    <button onClick={onBack} className="text-slate-600 hover:text-slate-900 font-medium flex items-center gap-2"><Icon name="chevron-left" className="w-4 h-4" /> Back</button>
+                    <label className="ml-auto flex items-center gap-2 text-sm"><input type="checkbox" checked={showKey} onChange={e => setShowKey(e.target.checked)} /> Include answer key</label>
+                    <button onClick={() => window.print()} className="px-5 py-2 bg-blue-600 text-white rounded-lg font-bold hover:bg-blue-700">Print</button>
+                </div>
+
+                <header className="text-center mb-4">
+                    <h1 className="text-2xl font-extrabold">{paper.title}</h1>
+                    <div className="flex justify-between text-sm font-semibold mt-3">
+                        <span>Time: {paper.durationMinutes >= 60 ? `${paper.durationMinutes / 60} hours` : `${paper.durationMinutes} minutes`}</span>
+                        <span>Maximum Marks: {fmt(totalMarksOf(paper))}</span>
+                    </div>
+                    <div className="flex justify-between text-sm mt-3">
+                        <span>Name: ______________________________</span>
+                        <span>Date: _______________</span>
+                    </div>
+                </header>
+
+                {paper.instructions && (
+                    <div className="border border-slate-400 rounded p-3 mb-6 text-sm">
+                        <div className="font-bold mb-1">General Instructions:</div>
+                        <ol className="list-decimal pl-5 space-y-0.5">
+                            {paper.instructions.filter(i => !/saved automatically|tick 'I wrote/i.test(i)).map((ins, i) => <li key={i}>{ins}</li>)}
+                        </ol>
+                    </div>
+                )}
+
+                {groups.map(g => (
+                    <section key={g.id} className="mb-8">
+                        {g.title && (
+                            <div className="text-center mb-4 break-after-avoid">
+                                <h2 className="text-lg font-extrabold uppercase border-y-2 border-slate-800 py-1">{g.title} <span className="font-semibold normal-case">({fmt(g.items.reduce((s, it) => s + getMarks(it.q), 0))} marks)</span></h2>
+                                {g.instructions && <div className="text-xs italic mt-1">{g.instructions}</div>}
+                            </div>
+                        )}
+                        {g.items.map(({ q, idx }) => {
+                            const type = qType(q);
+                            const passage = q.passageId && paper.passages && !printedPassages.has(q.passageId) ? paper.passages[q.passageId] : null;
+                            if (passage) printedPassages.add(q.passageId);
+                            return (
+                                <div key={q.id}>
+                                    {passage && (
+                                        <div className="border border-slate-400 rounded p-3 mb-4 break-inside-avoid">
+                                            <div className="font-bold mb-1">{passage.title}</div>
+                                            <p className="leading-relaxed whitespace-pre-line">{passage.text}</p>
+                                        </div>
+                                    )}
+                                    <div className="mb-5 break-inside-avoid">
+                                        <div className="flex gap-2">
+                                            <span className="font-bold w-8 shrink-0">Q{idx + 1}.</span>
+                                            <div className="flex-1 whitespace-pre-line">{q.text}</div>
+                                            <span className="font-semibold shrink-0">[{fmt(getMarks(q))}]</span>
+                                        </div>
+                                        <div className="pl-10">
+                                            {q.diagram && <Diagram svg={q.diagram} caption={q.diagramCaption} className="max-h-[260px]" />}
+                                            {type === 'mcq' && (
+                                                <div className="grid grid-cols-2 gap-x-6 gap-y-1 mt-2">
+                                                    {q.options.map((o, i) => <div key={i}>({String.fromCharCode(97 + i)}) {o}</div>)}
+                                                </div>
+                                            )}
+                                            {type === 'short' && <div className="mt-3">Answer: _______________________ {q.unit && q.unit !== '₹' ? q.unit : ''}</div>}
+                                            {type === 'label' && (
+                                                <div className="grid grid-cols-2 gap-x-8 gap-y-3 mt-2">
+                                                    {(q.labels || []).map(l => <div key={l.n}>{l.n}. ______________________</div>)}
+                                                </div>
+                                            )}
+                                            {type === 'subjective' && (
+                                                <div className="mt-2">
+                                                    {Array.from({ length: q.lines || getMarks(q) * 3 }).map((_, i) => <div key={i} className="border-b border-dotted border-slate-400 h-7"></div>)}
+                                                </div>
+                                            )}
+                                        </div>
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </section>
+                ))}
+
+                {showKey && (
+                    <section className="break-before-page mt-10">
+                        <h2 className="text-xl font-extrabold text-center border-y-2 border-slate-800 py-1 mb-4">Answer Key</h2>
+                        <div className="space-y-2 text-sm">
+                            {paper.questions.map((q, idx) => (
+                                <div key={q.id} className="flex gap-2 break-inside-avoid">
+                                    <span className="font-bold w-10 shrink-0">Q{idx + 1}.</span>
+                                    <div className="whitespace-pre-line flex-1">{answerKeyText(q)}</div>
+                                </div>
+                            ))}
+                        </div>
+                    </section>
+                )}
+            </div>
+        );
+    };
+
     const App = () => {
-        const [view, setView] = useState('home'); // home | quiz | results | attempts | admin
+        const [view, setView] = useState('home'); // home | start | quiz | results | attempts | admin | print
         const [currentPaper, setCurrentPaper] = useState(null);
-        const [finalAnswers, setFinalAnswers] = useState(null);
+        const [currentAttempt, setCurrentAttempt] = useState(null);
+        const [quizInit, setQuizInit] = useState(null);
         const [viewAttemptsId, setViewAttemptsId] = useState(null);
 
-        const startQuiz = async (paperId) => {
+        const selectPaper = async (paperId) => {
             const paper = await QuizService.getPaperById(paperId);
             setCurrentPaper(paper);
+            setView('start');
+        };
+
+        const startQuiz = (resume) => {
+            const saved = resume ? Progress.load(currentPaper.id) : null;
+            if (!resume) Progress.clear(currentPaper.id);
+            setQuizInit({
+                answers: saved?.answers || {},
+                remaining: saved && saved.remaining > 0 ? saved.remaining : currentPaper.durationMinutes * 60
+            });
             setView('quiz');
         };
 
@@ -984,15 +1591,31 @@
             setView('attempts');
         };
 
+        const openAttempt = async (attempt) => {
+            const paper = await QuizService.getPaperById(attempt.paperId);
+            setCurrentPaper(paper);
+            setCurrentAttempt(attempt);
+            setView('results');
+        };
+
+        const openPrint = async (paperId) => {
+            const paper = await QuizService.getPaperById(paperId);
+            setCurrentPaper(paper);
+            setView('print');
+        };
+
         const submitQuiz = async (answers) => {
-            setFinalAnswers(answers);
             const stats = calculateStats(currentPaper, answers);
             const attemptData = {
                 paperId: currentPaper.id,
                 timestamp: new Date().toISOString(),
-                stats: stats
+                answers,
+                manualMarks: {},
+                stats
             };
-            await QuizService.saveAttempt(attemptData);
+            const id = await QuizService.saveAttempt(attemptData);
+            Progress.clear(currentPaper.id);
+            setCurrentAttempt(id !== null && id !== undefined && typeof id !== 'object' ? { ...attemptData, id } : attemptData);
             setView('results');
         };
 
@@ -1000,11 +1623,13 @@
 
         return (
             <div>
-                {view === 'home' && <HomeView onSelectPaper={startQuiz} onViewAttempts={viewAttempts} onAdmin={() => setView('admin')} />}
+                {view === 'home' && <HomeView onSelectPaper={selectPaper} onViewAttempts={viewAttempts} onAdmin={() => setView('admin')} onPrint={openPrint} />}
                 {view === 'admin' && <AdminView onBack={() => setView('home')} onUpload={handleUpload} />}
-                {view === 'quiz' && <QuizTaker paper={currentPaper} onSubmit={submitQuiz} />}
-                {view === 'results' && <ResultView paper={currentPaper} userAnswers={finalAnswers} onHome={() => setView('home')} />}
-                {view === 'attempts' && <AttemptsView paperId={viewAttemptsId} onBack={() => setView('home')} onNewAttempt={() => startQuiz(viewAttemptsId)} />}
+                {view === 'start' && <StartView paper={currentPaper} onStart={startQuiz} onBack={() => setView('home')} />}
+                {view === 'quiz' && <QuizTaker paper={currentPaper} initialAnswers={quizInit.answers} initialRemaining={quizInit.remaining} onSubmit={submitQuiz} />}
+                {view === 'results' && <ResultView paper={currentPaper} attempt={currentAttempt} onHome={() => setView('home')} />}
+                {view === 'attempts' && <AttemptsView paperId={viewAttemptsId} onBack={() => setView('home')} onNewAttempt={() => selectPaper(viewAttemptsId)} onOpenAttempt={openAttempt} />}
+                {view === 'print' && <PrintView paper={currentPaper} onBack={() => setView('home')} />}
             </div>
         );
     };
