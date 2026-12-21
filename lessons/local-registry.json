@@ -3,5 +3,10 @@
         "id": "admission-class-7-mock-1",
         "title": "Class 7 Admission Test – Mock Paper 1",
         "url": "admission-class-7-mock-1.json"
+    },
+    {
+        "id": "admission-class-7-mock-2",
+        "title": "Class 7 Admission Test – Mock Paper 2",
+        "url": "admission-class-7-mock-2.json"
     }
 ]

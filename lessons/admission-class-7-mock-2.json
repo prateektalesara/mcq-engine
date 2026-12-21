@@ -1,0 +1,1250 @@
+{
+  "id": "admission-class-7-mock-2",
+  "title": "Class 7 Admission Test – Mock Paper 2",
+  "description": "2-hour aptitude test for admission to Class 7: Mathematics (40), Science (40) and Hindi as 2nd language (20). MCQs, short answers, diagram labelling and written answers. All-new questions (different from Mock Paper 1).",
+  "durationMinutes": 120,
+  "totalMarks": 100,
+  "instructions": [
+    "Time allowed: 2 hours. Maximum marks: 100.",
+    "The paper has three sections: A – Mathematics (40), B – Science (40), C – Hindi (20).",
+    "All questions are compulsory. There is no negative marking.",
+    "Keep a rough sheet, pencil and eraser ready. Calculators are NOT allowed.",
+    "For written answers you may type, or write on paper and tick 'I wrote my answer on paper'.",
+    "Your answers are saved automatically – if the page reloads, open the paper again and choose Resume.",
+    "Written answers are checked by a parent/teacher after you submit."
+  ],
+  "sections": [
+    {
+      "id": "math",
+      "title": "Section A – Mathematics",
+      "instructions": "16 MCQs (1 mark), 6 short answers (2 marks), 3 long answers (4 marks). Show working in long answers."
+    },
+    {
+      "id": "science",
+      "title": "Section B – Science",
+      "instructions": "16 MCQs (1 mark), 4 fill-in-the-blanks (1 mark), 2 diagram labelling, 6 written answers (2–3 marks)."
+    },
+    {
+      "id": "hindi",
+      "title": "Section C – Hindi (2nd Language)",
+      "instructions": "अपठित गद्यांश (4), व्याकरण (8), वाक्य शुद्धि (3), प्रार्थना-पत्र लेखन (5)।"
+    }
+  ],
+  "passages": {
+    "hindi-passage-1": {
+      "title": "अपठित गद्यांश – ध्यान से पढ़िए",
+      "text": "मीना कक्षा छह में पढ़ती थी। एक दिन विद्यालय से लौटते समय उसे सड़क के किनारे एक बटुआ पड़ा मिला। बटुए में कुछ रुपये और एक कागज़ पर किसी का पता लिखा था। मीना के मन में आया कि इन रुपयों से वह नई किताबें खरीद सकती है, पर उसने तुरंत सोचा कि जिसका बटुआ खोया है, वह कितना परेशान होगा। वह अपनी माँ के साथ उस पते पर गई। वहाँ एक बूढ़े दादाजी रहते थे। बटुआ देखकर उनकी आँखों में आँसू आ गए। उन्होंने बताया कि ये रुपये उनकी दवाइयों के लिए थे। दादाजी ने मीना को ढेर सारा आशीर्वाद दिया। अगले दिन प्रधानाचार्य जी ने प्रार्थना-सभा में मीना की ईमानदारी की प्रशंसा की।"
+    }
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "What is the difference between the place value and the face value of 7 in 4,73,215?",
+      "options": [
+        "0",
+        "69,993",
+        "70,000",
+        "70,007"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "Place value of 7 here is 70,000. Face value is the digit itself.",
+      "explanation": "Place value of 7 = 70,000; face value = 7. Difference = 70,000 − 7 = 69,993.",
+      "id": 1,
+      "section": "math"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "Which number does the Roman numeral XLIX stand for?",
+      "options": [
+        "49",
+        "51",
+        "59",
+        "69"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "hint": "XL = 50 − 10 and IX = 10 − 1.",
+      "explanation": "XL = 40 and IX = 9, so XLIX = 49.",
+      "id": 2,
+      "section": "math"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "How many factors does 24 have?",
+      "options": [
+        "6",
+        "7",
+        "8",
+        "10"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "hint": "List them in pairs: 1 × 24, 2 × 12, …",
+      "explanation": "Factors of 24: 1, 2, 3, 4, 6, 8, 12, 24 – that is 8 factors.",
+      "id": 3,
+      "section": "math"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "Which is the prime factorisation of 84?",
+      "options": [
+        "2 × 42",
+        "4 × 21",
+        "2 × 2 × 3 × 7",
+        "2 × 3 × 14"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "hint": "Every factor in a prime factorisation must be a prime number.",
+      "explanation": "84 = 2 × 42 = 2 × 2 × 21 = 2 × 2 × 3 × 7. Only this option uses primes alone.",
+      "id": 4,
+      "section": "math"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "Which shows the integers −5, 3, −1 and 0 in ascending (increasing) order?",
+      "options": [
+        "−1, −5, 0, 3",
+        "−5, −1, 0, 3",
+        "0, −1, 3, −5",
+        "3, 0, −1, −5"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "On a number line, numbers further to the left are smaller.",
+      "explanation": "On the number line the order from left to right is −5, −1, 0, 3.",
+      "id": 5,
+      "section": "math"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "At 6 AM the temperature in Shimla was −4 °C. By noon it had risen by 9 °C. What was the temperature at noon?",
+      "options": [
+        "13 °C",
+        "5 °C",
+        "−13 °C",
+        "−5 °C"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "Start at −4 on the number line and move 9 steps to the right.",
+      "explanation": "−4 + 9 = 5, so the temperature at noon was 5 °C.",
+      "id": 6,
+      "section": "math"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "Which improper fraction is equal to 2⅓ (two and one-third)?",
+      "options": [
+        "5/3",
+        "6/3",
+        "7/3",
+        "8/3"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "hint": "Multiply the whole number by the denominator, then add the numerator.",
+      "explanation": "2⅓ = (2 × 3 + 1)/3 = 7/3.",
+      "id": 7,
+      "section": "math"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "What is 0.5 + 0.05 + 0.005?",
+      "options": [
+        "0.555",
+        "0.15",
+        "0.0555",
+        "5.55"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "hint": "Line up the decimal points before adding.",
+      "explanation": "0.500 + 0.050 + 0.005 = 0.555.",
+      "id": 8,
+      "section": "math"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "If 3 : 5 = 12 : x, what is the value of x?",
+      "options": [
+        "15",
+        "18",
+        "20",
+        "25"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "hint": "3 was multiplied by 4 to get 12.",
+      "explanation": "12 = 3 × 4, so x = 5 × 4 = 20. (Check: 3 × 20 = 5 × 12 = 60.)",
+      "id": 9,
+      "section": "math"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "What is the value of 5x − 2 when x = 4?",
+      "options": [
+        "18",
+        "20",
+        "22",
+        "52"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "hint": "5x means 5 × x.",
+      "explanation": "5 × 4 − 2 = 20 − 2 = 18.",
+      "id": 10,
+      "section": "math"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "How many lines of symmetry does a square have?",
+      "options": [
+        "1",
+        "2",
+        "4",
+        "Infinitely many"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "hint": "Count the two diagonals and the two lines through the middles of opposite sides.",
+      "explanation": "A square has 4 lines of symmetry: 2 diagonals and 2 lines joining the midpoints of opposite sides.",
+      "id": 11,
+      "section": "math"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "In triangle ABC, ∠B = 50° and ∠C = 70°. Find the value of x.",
+      "options": [
+        "50°",
+        "60°",
+        "70°",
+        "120°"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "The three angles of a triangle add up to 180°.",
+      "explanation": "x + 50° + 70° = 180°, so x = 180° − 120° = 60°.",
+      "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 270\" font-family=\"Arial, sans-serif\"><rect width=\"380\" height=\"270\" fill=\"#ffffff\"/><path d=\"M230.4 46.8 L70.0 238.0 L300.0 238.0 Z\" fill=\"#fef3c7\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M104.0 238.0 A34 34 0 0 0 91.9 212.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\"/><path d=\"M289.7 209.8 A30 30 0 0 0 270.0 238.0\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"2\"/><path d=\"M213.7 66.7 A26 26 0 0 0 239.3 71.3\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"110.0\" y=\"228.0\" font-size=\"16\" fill=\"#1d4ed8\">50°</text><text x=\"228.0\" y=\"228.0\" font-size=\"16\" fill=\"#15803d\">70°</text><text x=\"225.41704701799034\" y=\"92.82240790295575\" font-size=\"18\" font-style=\"italic\" font-weight=\"bold\" fill=\"#b91c1c\">x</text><text x=\"224.41704701799034\" y=\"38.822407902955746\" font-size=\"16\" font-weight=\"bold\">A</text><text x=\"50.0\" y=\"244.0\" font-size=\"16\" font-weight=\"bold\">B</text><text x=\"308.0\" y=\"244.0\" font-size=\"16\" font-weight=\"bold\">C</text></svg>",
+      "id": 12,
+      "section": "math"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "What kind of angle do the hour hand and the minute hand of a clock make at exactly 3 o'clock?",
+      "options": [
+        "Acute angle",
+        "Right angle",
+        "Obtuse angle",
+        "Straight angle"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "The minute hand is on 12 and the hour hand is on 3.",
+      "explanation": "From 12 to 3 is one quarter of a full turn: 360° ÷ 4 = 90°, a right angle.",
+      "id": 13,
+      "section": "math"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "The bar graph shows the number of books borrowed from a class library. On which day were the MOST books borrowed?",
+      "options": [
+        "Monday",
+        "Tuesday",
+        "Thursday",
+        "Friday"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "hint": "Find the tallest bar.",
+      "explanation": "The tallest bar is Thursday's, which reaches 30 books.",
+      "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 310\" font-family=\"Arial, sans-serif\"><rect width=\"420\" height=\"310\" fill=\"#ffffff\"/><text x=\"230\" y=\"24\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">Books borrowed from the class library</text><line x1=\"70\" y1=\"250.0\" x2=\"400\" y2=\"250.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"62\" y=\"255.0\" text-anchor=\"end\" font-size=\"13\" fill=\"#334155\">0</text><line x1=\"70\" y1=\"221.4\" x2=\"400\" y2=\"221.4\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"62\" y=\"226.4\" text-anchor=\"end\" font-size=\"13\" fill=\"#334155\">5</text><line x1=\"70\" y1=\"192.9\" x2=\"400\" y2=\"192.9\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"62\" y=\"197.9\" text-anchor=\"end\" font-size=\"13\" fill=\"#334155\">10</text><line x1=\"70\" y1=\"164.3\" x2=\"400\" y2=\"164.3\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"62\" y=\"169.3\" text-anchor=\"end\" font-size=\"13\" fill=\"#334155\">15</text><line x1=\"70\" y1=\"135.7\" x2=\"400\" y2=\"135.7\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"62\" y=\"140.7\" text-anchor=\"end\" font-size=\"13\" fill=\"#334155\">20</text><line x1=\"70\" y1=\"107.1\" x2=\"400\" y2=\"107.1\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"62\" y=\"112.1\" text-anchor=\"end\" font-size=\"13\" fill=\"#334155\">25</text><line x1=\"70\" y1=\"78.6\" x2=\"400\" y2=\"78.6\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"62\" y=\"83.6\" text-anchor=\"end\" font-size=\"13\" fill=\"#334155\">30</text><line x1=\"70\" y1=\"50.0\" x2=\"400\" y2=\"50.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"62\" y=\"55.0\" text-anchor=\"end\" font-size=\"13\" fill=\"#334155\">35</text><rect x=\"92\" y=\"164.3\" width=\"40\" height=\"85.7\" fill=\"#60a5fa\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><text x=\"112\" y=\"270\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0f172a\">Mon</text><rect x=\"156\" y=\"107.1\" width=\"40\" height=\"142.9\" fill=\"#60a5fa\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><text x=\"176\" y=\"270\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0f172a\">Tue</text><rect x=\"220\" y=\"192.9\" width=\"40\" height=\"57.1\" fill=\"#60a5fa\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><text x=\"240\" y=\"270\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0f172a\">Wed</text><rect x=\"284\" y=\"78.6\" width=\"40\" height=\"171.4\" fill=\"#60a5fa\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><text x=\"304\" y=\"270\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0f172a\">Thu</text><rect x=\"348\" y=\"135.7\" width=\"40\" height=\"114.3\" fill=\"#60a5fa\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><text x=\"368\" y=\"270\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0f172a\">Fri</text><line x1=\"70\" y1=\"250\" x2=\"400\" y2=\"250\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"70\" y1=\"250\" x2=\"70\" y2=\"40\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"18\" y=\"150.0\" font-size=\"13\" fill=\"#334155\" transform=\"rotate(-90 18 150.0)\" text-anchor=\"middle\">Number of books</text><text x=\"235\" y=\"294\" text-anchor=\"middle\" font-size=\"13\" fill=\"#334155\">Day of the week</text></svg>",
+      "id": 14,
+      "section": "math"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "Which of these numbers are even AND multiples of 3? (Select all that apply)",
+      "options": [
+        "18",
+        "27",
+        "42",
+        "50"
+      ],
+      "correctIndices": [
+        0,
+        2
+      ],
+      "hint": "Even: last digit is 0, 2, 4, 6 or 8. Multiple of 3: sum of digits divisible by 3.",
+      "explanation": "18 (even, 1+8 = 9) ✓; 27 is odd ✗; 42 (even, 4+2 = 6) ✓; 50 (5+0 = 5, not a multiple of 3) ✗.",
+      "id": 15,
+      "section": "math"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "The perimeter of a square is 36 cm. What is its area?",
+      "options": [
+        "36 sq cm",
+        "81 sq cm",
+        "144 sq cm",
+        "324 sq cm"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "Find the side first: perimeter = 4 × side.",
+      "explanation": "Side = 36 ÷ 4 = 9 cm. Area = 9 × 9 = 81 sq cm.",
+      "id": 16,
+      "section": "math"
+    },
+    {
+      "type": "short",
+      "answerType": "number",
+      "answer": 100,
+      "marks": 2,
+      "text": "Look at the bar graph again. How many books were borrowed in the whole week (Monday to Friday)?",
+      "hint": "Read the height of each bar, then add.",
+      "explanation": "15 + 25 + 10 + 30 + 20 = 100 books.",
+      "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 310\" font-family=\"Arial, sans-serif\"><rect width=\"420\" height=\"310\" fill=\"#ffffff\"/><text x=\"230\" y=\"24\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">Books borrowed from the class library</text><line x1=\"70\" y1=\"250.0\" x2=\"400\" y2=\"250.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"62\" y=\"255.0\" text-anchor=\"end\" font-size=\"13\" fill=\"#334155\">0</text><line x1=\"70\" y1=\"221.4\" x2=\"400\" y2=\"221.4\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"62\" y=\"226.4\" text-anchor=\"end\" font-size=\"13\" fill=\"#334155\">5</text><line x1=\"70\" y1=\"192.9\" x2=\"400\" y2=\"192.9\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"62\" y=\"197.9\" text-anchor=\"end\" font-size=\"13\" fill=\"#334155\">10</text><line x1=\"70\" y1=\"164.3\" x2=\"400\" y2=\"164.3\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"62\" y=\"169.3\" text-anchor=\"end\" font-size=\"13\" fill=\"#334155\">15</text><line x1=\"70\" y1=\"135.7\" x2=\"400\" y2=\"135.7\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"62\" y=\"140.7\" text-anchor=\"end\" font-size=\"13\" fill=\"#334155\">20</text><line x1=\"70\" y1=\"107.1\" x2=\"400\" y2=\"107.1\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"62\" y=\"112.1\" text-anchor=\"end\" font-size=\"13\" fill=\"#334155\">25</text><line x1=\"70\" y1=\"78.6\" x2=\"400\" y2=\"78.6\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"62\" y=\"83.6\" text-anchor=\"end\" font-size=\"13\" fill=\"#334155\">30</text><line x1=\"70\" y1=\"50.0\" x2=\"400\" y2=\"50.0\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"62\" y=\"55.0\" text-anchor=\"end\" font-size=\"13\" fill=\"#334155\">35</text><rect x=\"92\" y=\"164.3\" width=\"40\" height=\"85.7\" fill=\"#60a5fa\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><text x=\"112\" y=\"270\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0f172a\">Mon</text><rect x=\"156\" y=\"107.1\" width=\"40\" height=\"142.9\" fill=\"#60a5fa\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><text x=\"176\" y=\"270\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0f172a\">Tue</text><rect x=\"220\" y=\"192.9\" width=\"40\" height=\"57.1\" fill=\"#60a5fa\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><text x=\"240\" y=\"270\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0f172a\">Wed</text><rect x=\"284\" y=\"78.6\" width=\"40\" height=\"171.4\" fill=\"#60a5fa\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><text x=\"304\" y=\"270\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0f172a\">Thu</text><rect x=\"348\" y=\"135.7\" width=\"40\" height=\"114.3\" fill=\"#60a5fa\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><text x=\"368\" y=\"270\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0f172a\">Fri</text><line x1=\"70\" y1=\"250\" x2=\"400\" y2=\"250\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"70\" y1=\"250\" x2=\"70\" y2=\"40\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"18\" y=\"150.0\" font-size=\"13\" fill=\"#334155\" transform=\"rotate(-90 18 150.0)\" text-anchor=\"middle\">Number of books</text><text x=\"235\" y=\"294\" text-anchor=\"middle\" font-size=\"13\" fill=\"#334155\">Day of the week</text></svg>",
+      "unit": "books",
+      "id": 17,
+      "section": "math"
+    },
+    {
+      "type": "short",
+      "answerType": "number",
+      "answer": 465,
+      "marks": 2,
+      "text": "Meena bought 1.25 kg of tomatoes and used 785 g of them. How many GRAMS of tomatoes are left?",
+      "hint": "1 kg = 1000 g, so change 1.25 kg into grams first.",
+      "explanation": "1.25 kg = 1250 g. Left = 1250 − 785 = 465 g.",
+      "unit": "g",
+      "id": 18,
+      "section": "math"
+    },
+    {
+      "type": "short",
+      "answerType": "number",
+      "answer": 8,
+      "marks": 2,
+      "text": "How many numbers from 1 to 100 are divisible by BOTH 4 and 6?",
+      "hint": "A number divisible by both 4 and 6 is a multiple of their LCM.",
+      "explanation": "LCM of 4 and 6 = 12. Multiples of 12 up to 100: 12, 24, 36, 48, 60, 72, 84, 96 – that is 8 numbers.",
+      "id": 19,
+      "section": "math"
+    },
+    {
+      "type": "short",
+      "answerType": "number",
+      "answer": 3.9,
+      "marks": 2,
+      "text": "A rope 15.6 m long is cut into 4 pieces of equal length. How long is each piece?",
+      "hint": "Divide 15.6 by 4.",
+      "explanation": "15.6 ÷ 4 = 3.9 m.",
+      "unit": "m",
+      "id": 20,
+      "section": "math"
+    },
+    {
+      "type": "short",
+      "answerType": "number",
+      "answer": 18,
+      "marks": 2,
+      "text": "Solve for x:  x/3 + 4 = 10",
+      "hint": "Subtract 4 from both sides first, then multiply by 3.",
+      "explanation": "x/3 + 4 = 10 → x/3 = 6 → x = 18.",
+      "id": 21,
+      "section": "math"
+    },
+    {
+      "type": "short",
+      "answerType": "number",
+      "answer": 500,
+      "marks": 2,
+      "text": "A shopkeeper had 1,250 kg of rice. He sold 3/5 of it. How many kg of rice are left?",
+      "hint": "Find 3/5 of 1,250 first, or find the fraction that is left.",
+      "explanation": "Sold = 3/5 × 1250 = 750 kg. Left = 1250 − 750 = 500 kg. (Or: 2/5 × 1250 = 500 kg.)",
+      "unit": "kg",
+      "id": 22,
+      "section": "math"
+    },
+    {
+      "type": "subjective",
+      "marks": 4,
+      "text": "A rectangular garden is 20 m long and 15 m wide. A path 2 m wide is made all around it, OUTSIDE the garden.\n(a) Find the length and breadth of the garden together with the path.\n(b) Find the area of the garden.\n(c) Find the area of the path.\nShow your working.",
+      "modelAnswer": "(a) Length = 20 + 2 + 2 = 24 m; breadth = 15 + 2 + 2 = 19 m.\n(b) Area of garden = 20 × 15 = 300 sq m.\n(c) Area of garden + path = 24 × 19 = 456 sq m. Area of path = 456 − 300 = 156 sq m.\n\nMarking: (a) 1 mark, (b) 1 mark, (c) 2 marks (1 for 456, 1 for subtracting). Give part marks for correct method.",
+      "hint": "The path adds 2 m on BOTH sides of the length and of the breadth.",
+      "explanation": "",
+      "lines": 10,
+      "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 290\" font-family=\"Arial, sans-serif\"><rect width=\"400\" height=\"290\" fill=\"#ffffff\"/><rect x=\"50\" y=\"30\" width=\"300\" height=\"230\" fill=\"#e7e5e4\" stroke=\"#57534e\" stroke-width=\"2\"/><rect x=\"80\" y=\"60\" width=\"240\" height=\"170\" fill=\"#bbf7d0\" stroke=\"#166534\" stroke-width=\"2\"/><text x=\"200\" y=\"140\" text-anchor=\"middle\" font-size=\"16\" fill=\"#14532d\">Garden</text><text x=\"200\" y=\"162\" text-anchor=\"middle\" font-size=\"14\" fill=\"#14532d\">20 m × 15 m</text><text x=\"200\" y=\"50\" text-anchor=\"middle\" font-size=\"14\" fill=\"#44403c\">Path (2 m wide)</text><line x1=\"200\" y1=\"230\" x2=\"200\" y2=\"260\" stroke=\"#b91c1c\" stroke-width=\"1.5\"/><text x=\"208\" y=\"252\" font-size=\"13\" fill=\"#b91c1c\">2 m</text></svg>",
+      "id": 23,
+      "section": "math"
+    },
+    {
+      "type": "subjective",
+      "marks": 4,
+      "text": "The ages of Aman and his brother Bhanu are in the ratio 3 : 5. The sum of their ages is 48 years.\n(a) Find the age of each brother.\n(b) What will be the ratio of their ages after 6 years? Give it in its simplest form.\n(c) How many years ago was Bhanu exactly twice as old as Aman?\nShow your working.",
+      "modelAnswer": "(a) Total parts = 3 + 5 = 8; 1 part = 48 ÷ 8 = 6. Aman = 3 × 6 = 18 years, Bhanu = 5 × 6 = 30 years.\n(b) After 6 years: 24 and 36. Ratio 24 : 36 = 2 : 3.\n(c) 6 years ago they were 12 and 24, and 24 = 2 × 12. So 6 years ago.\n(Trying values is fine: 1 year ago 17 & 29, 2 years ago 16 & 28, … 6 years ago 12 & 24.)\n\nMarking: (a) 1.5 marks, (b) 1.5 marks, (c) 1 mark.",
+      "hint": "Split 48 into 3 + 5 = 8 equal parts.",
+      "explanation": "",
+      "lines": 10,
+      "id": 24,
+      "section": "math"
+    },
+    {
+      "type": "subjective",
+      "marks": 4,
+      "text": "Three school bells ring at intervals of 12 minutes, 18 minutes and 24 minutes. They all ring together at 8:00 AM.\n(a) After how many minutes will they next ring together?\n(b) At what time will that be?\n(c) How many times will they ring together from 8:00 AM to 12:00 noon (count 8:00 AM too)?\nShow your working.",
+      "modelAnswer": "(a) LCM of 12, 18 and 24: 12 = 2²×3, 18 = 2×3², 24 = 2³×3 → LCM = 2³×3² = 72 minutes.\n(b) 8:00 AM + 72 min = 9:12 AM.\n(c) 8:00 to 12:00 = 240 minutes. Together at 0, 72, 144 and 216 minutes (8:00, 9:12, 10:24, 11:36). The next would be 288 min (12:48 PM), which is after noon. So 4 times.\n\nMarking: (a) 1.5 marks, (b) 1 mark, (c) 1.5 marks.",
+      "hint": "'Ring together again' means a common multiple of all three intervals.",
+      "explanation": "",
+      "lines": 10,
+      "id": 25,
+      "section": "math"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "Which of these foods is the richest source of PROTEIN?",
+      "options": [
+        "Rice",
+        "Pulses (dal)",
+        "Sugar",
+        "Butter"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "Body-building foods.",
+      "explanation": "Pulses, beans, eggs, milk, fish and meat are rich in proteins. Rice and sugar mainly give carbohydrates; butter gives fat.",
+      "id": 26,
+      "section": "science"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "Which vitamin keeps our eyes healthy? Its deficiency causes night blindness.",
+      "options": [
+        "Vitamin A",
+        "Vitamin B1",
+        "Vitamin C",
+        "Vitamin D"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "hint": "Found in carrots, papaya and milk.",
+      "explanation": "Vitamin A keeps the eyes and skin healthy. Lack of it causes night blindness (poor vision in dim light).",
+      "id": 27,
+      "section": "science"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "A food item is rubbed on a piece of paper. The paper shows an oily patch that lets light through. The food contains:",
+      "options": [
+        "Starch",
+        "Protein",
+        "Fat",
+        "Vitamin C"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "hint": "Test with paper.",
+      "explanation": "An oily (translucent) patch on paper shows the presence of fat.",
+      "id": 28,
+      "section": "science"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "Jute fibre is obtained from which part of the jute plant?",
+      "options": [
+        "Root",
+        "Stem",
+        "Leaf",
+        "Seed"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "Like coir comes from the coconut's husk, jute comes from …",
+      "explanation": "Jute fibre is obtained from the stem of the jute plant. (Cotton comes from the seed pods.)",
+      "id": 29,
+      "section": "science"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "Farmers separate the light husk from heavier grain with the help of wind. This method is called:",
+      "options": [
+        "Threshing",
+        "Winnowing",
+        "Sieving",
+        "Churning"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "The wind blows the lighter part away.",
+      "explanation": "In winnowing, the mixture is dropped from a height; wind carries the light husk away and the heavier grains fall in a heap.",
+      "id": 30,
+      "section": "science"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "When muddy water is left undisturbed, the heavier mud settles at the bottom. This process is called:",
+      "options": [
+        "Sedimentation",
+        "Evaporation",
+        "Condensation",
+        "Filtration"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "hint": "The settled layer is called sediment.",
+      "explanation": "Settling of heavier insoluble particles at the bottom is sedimentation. Pouring off the clear water afterwards is decantation.",
+      "id": 31,
+      "section": "science"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "Which of the following is an IRREVERSIBLE change?",
+      "options": [
+        "Folding a paper",
+        "Melting of wax",
+        "Ripening of a mango",
+        "Blowing up a balloon"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "hint": "Can a ripe mango ever become raw again?",
+      "explanation": "A ripe mango cannot turn back into a raw mango, so ripening is irreversible. The other changes can be undone.",
+      "id": 32,
+      "section": "science"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "Which of these plants has FIBROUS roots?",
+      "options": [
+        "Carrot",
+        "Radish",
+        "Wheat",
+        "Mustard"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "hint": "Grass-like plants have a bunch of thin roots of the same size.",
+      "explanation": "Wheat, maize, grass and rice have fibrous roots. Carrot, radish and mustard have tap roots.",
+      "id": 33,
+      "section": "science"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "The veins in a banana leaf run side by side along its length. This type of venation is called:",
+      "options": [
+        "Reticulate venation",
+        "Parallel venation",
+        "Net venation",
+        "Cross venation"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "The veins do not form a net.",
+      "explanation": "When veins run parallel to each other, it is parallel venation. A net-like pattern is reticulate venation.",
+      "id": 34,
+      "section": "science"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "Which joint allows our arm to move in almost all directions at the shoulder?",
+      "options": [
+        "Hinge joint",
+        "Pivot joint",
+        "Ball and socket joint",
+        "Fixed joint"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "hint": "A rounded bone end fits into a cup-like hollow.",
+      "explanation": "The shoulder has a ball and socket joint, so the arm can rotate in all directions.",
+      "id": 35,
+      "section": "science"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "An earthworm moves with the help of:",
+      "options": [
+        "Legs and wings",
+        "Muscles and tiny bristles",
+        "Fins and tail",
+        "Bones and joints"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "It has no bones; it stretches and contracts its body.",
+      "explanation": "An earthworm has no bones. It moves by stretching and contracting its body muscles, and tiny bristles help it grip the soil.",
+      "id": 36,
+      "section": "science"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "Which feature helps a fish move easily through water?",
+      "options": [
+        "Thick fur",
+        "Streamlined body",
+        "Long legs",
+        "Large ears"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "Think of the shape of a boat.",
+      "explanation": "A fish has a streamlined body (pointed at both ends), which lets water flow past it easily. Fins help it swim and steer.",
+      "id": 37,
+      "section": "science"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "Which of the following is a LUMINOUS object (gives out its own light)?",
+      "options": [
+        "The Moon",
+        "A mirror",
+        "The Sun",
+        "A book"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "hint": "The Moon only reflects light.",
+      "explanation": "The Sun gives out its own light, so it is luminous. The Moon and a mirror only reflect light; a book does neither.",
+      "id": 38,
+      "section": "science"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "A shadow is formed when light is blocked by:",
+      "options": [
+        "A transparent object",
+        "An opaque object",
+        "Clear water",
+        "Air"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "Light cannot pass through this kind of object at all.",
+      "explanation": "An opaque object does not let light pass through it, so a dark shadow forms behind it.",
+      "id": 39,
+      "section": "science"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "Which of these are attracted by a magnet? (Select all that apply)",
+      "options": [
+        "Iron nail",
+        "Rubber eraser",
+        "Iron key",
+        "Glass marble"
+      ],
+      "correctIndices": [
+        0,
+        2
+      ],
+      "hint": "Magnets attract iron, nickel and cobalt.",
+      "explanation": "Iron nail and iron key are made of iron, so they are attracted. Rubber and glass are non-magnetic.",
+      "id": 40,
+      "section": "science"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "In vermicomposting, which animals are used to turn kitchen waste into manure?",
+      "options": [
+        "Ants",
+        "Red worms",
+        "Snails",
+        "Houseflies"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "'Vermi' means worm.",
+      "explanation": "Red worms eat kitchen and plant waste and turn it into rich manure called vermicompost.",
+      "id": 41,
+      "section": "science"
+    },
+    {
+      "type": "short",
+      "answerType": "text",
+      "acceptedAnswers": [
+        "photosynthesis",
+        "photo synthesis"
+      ],
+      "answerDisplay": "Photosynthesis",
+      "marks": 1,
+      "text": "Fill in the blank: Green plants make their own food using sunlight, water and carbon dioxide. This process is called ______.",
+      "hint": "'Photo' means light.",
+      "explanation": "Photosynthesis: plants make food (glucose) from carbon dioxide and water using sunlight and chlorophyll.",
+      "id": 42,
+      "section": "science"
+    },
+    {
+      "type": "short",
+      "answerType": "text",
+      "acceptedAnswers": [
+        "herbivores",
+        "herbivore",
+        "herbivorous",
+        "herbivorous animals"
+      ],
+      "answerDisplay": "Herbivores",
+      "marks": 1,
+      "text": "Fill in the blank: Animals that eat ONLY plants, like cows and deer, are called ______.",
+      "hint": "Plant-eaters.",
+      "explanation": "Herbivores eat only plants. Carnivores eat only animals; omnivores eat both.",
+      "id": 43,
+      "section": "science"
+    },
+    {
+      "type": "short",
+      "answerType": "text",
+      "acceptedAnswers": [
+        "north-south",
+        "north south",
+        "northsouth",
+        "n-s",
+        "ns",
+        "north to south",
+        "north and south"
+      ],
+      "answerDisplay": "North–South",
+      "marks": 1,
+      "text": "Fill in the blank: A freely hanging bar magnet always comes to rest pointing in the ______ direction.",
+      "hint": "This is how a compass works.",
+      "explanation": "A freely suspended magnet always rests in the North–South direction.",
+      "id": 44,
+      "section": "science"
+    },
+    {
+      "type": "short",
+      "answerType": "text",
+      "acceptedAnswers": [
+        "atmosphere"
+      ],
+      "answerDisplay": "Atmosphere",
+      "marks": 1,
+      "text": "Fill in the blank: The thin blanket of air that surrounds the Earth is called the ______.",
+      "hint": "It begins with 'atmo-'.",
+      "explanation": "The atmosphere is the layer of air around the Earth.",
+      "id": 45,
+      "section": "science"
+    },
+    {
+      "type": "label",
+      "marks": 4,
+      "text": "The figure shows a flowering plant. Write the names of the parts marked 1 to 8.",
+      "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 420\" font-family=\"Arial, sans-serif\"><rect width=\"420\" height=\"420\" fill=\"#ffffff\"/><rect x=\"0\" y=\"270\" width=\"420\" height=\"150\" fill=\"#f3e5cf\"/><line x1=\"0\" y1=\"270\" x2=\"420\" y2=\"270\" stroke=\"#8d6e63\" stroke-width=\"2\"/><path d=\"M204 270 L216 270 L211 402 L209 402 Z\" fill=\"#a1887f\" stroke=\"#5d4037\" stroke-width=\"1.3\"/><g stroke=\"#795548\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M209 292 Q190 302 168 322\"/><path d=\"M211 292 Q232 304 254 324\"/><path d=\"M210 330 Q195 342 180 362\"/><path d=\"M210 330 Q226 342 242 360\"/><path d=\"M210 365 Q200 375 192 388\"/><path d=\"M210 365 Q220 375 228 388\"/></g><path d=\"M205 270 L206 68 L214 68 L215 270 Z\" fill=\"#7cb342\" stroke=\"#33691e\" stroke-width=\"1.5\"/><line x1=\"212\" y1=\"182\" x2=\"300\" y2=\"122\" stroke=\"#7cb342\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"208\" y1=\"212\" x2=\"122\" y2=\"164\" stroke=\"#7cb342\" stroke-width=\"7\" stroke-linecap=\"round\"/><g transform=\"translate(215 242) rotate(-25)\"><path d=\"M0 0 Q27.0 -14 54 0 Q27.0 14 0 0 Z\" fill=\"#66bb6a\" stroke=\"#2e7d32\" stroke-width=\"1.5\"/><line x1=\"0\" y1=\"0\" x2=\"50\" y2=\"0\" stroke=\"#2e7d32\" stroke-width=\"1.2\"/></g><g transform=\"translate(205 138) rotate(205)\"><path d=\"M0 0 Q27.0 -14 54 0 Q27.0 14 0 0 Z\" fill=\"#66bb6a\" stroke=\"#2e7d32\" stroke-width=\"1.5\"/><line x1=\"0\" y1=\"0\" x2=\"50\" y2=\"0\" stroke=\"#2e7d32\" stroke-width=\"1.2\"/></g><g transform=\"translate(256 152) rotate(-80)\"><path d=\"M0 0 Q23.0 -12 46 0 Q23.0 12 0 0 Z\" fill=\"#66bb6a\" stroke=\"#2e7d32\" stroke-width=\"1.5\"/><line x1=\"0\" y1=\"0\" x2=\"42\" y2=\"0\" stroke=\"#2e7d32\" stroke-width=\"1.2\"/></g><ellipse cx=\"116\" cy=\"152\" rx=\"8\" ry=\"13\" fill=\"#f8bbd0\" stroke=\"#ad1457\" stroke-width=\"1.3\" transform=\"rotate(-50 116 152)\"/><path d=\"M114 168 Q118 158 126 160 Q124 168 114 168 Z\" fill=\"#558b2f\"/><line x1=\"300\" y1=\"122\" x2=\"301\" y2=\"138\" stroke=\"#33691e\" stroke-width=\"2.5\"/><circle cx=\"301\" cy=\"152\" r=\"14\" fill=\"#e53935\" stroke=\"#b71c1c\" stroke-width=\"1.5\"/><path d=\"M297 140 Q303 134 309 138\" fill=\"none\" stroke=\"#33691e\" stroke-width=\"2\"/><circle cx=\"210.0\" cy=\"42.0\" r=\"10\" fill=\"#f06292\" stroke=\"#ad1457\" stroke-width=\"1.3\"/><circle cx=\"221.4\" cy=\"50.3\" r=\"10\" fill=\"#f06292\" stroke=\"#ad1457\" stroke-width=\"1.3\"/><circle cx=\"217.1\" cy=\"63.7\" r=\"10\" fill=\"#f06292\" stroke=\"#ad1457\" stroke-width=\"1.3\"/><circle cx=\"202.9\" cy=\"63.7\" r=\"10\" fill=\"#f06292\" stroke=\"#ad1457\" stroke-width=\"1.3\"/><circle cx=\"198.6\" cy=\"50.3\" r=\"10\" fill=\"#f06292\" stroke=\"#ad1457\" stroke-width=\"1.3\"/><circle cx=\"210\" cy=\"54\" r=\"7\" fill=\"#ffd54f\" stroke=\"#f57f17\" stroke-width=\"1.3\"/><line x1=\"222\" y1=\"52\" x2=\"360\" y2=\"34\" stroke=\"#334155\" stroke-width=\"1.3\"/><circle cx=\"222\" cy=\"52\" r=\"2.5\" fill=\"#334155\"/><circle cx=\"360\" cy=\"34\" r=\"13\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.8\"/><text x=\"360\" y=\"39\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">1</text><line x1=\"112\" y1=\"146\" x2=\"40\" y2=\"118\" stroke=\"#334155\" stroke-width=\"1.3\"/><circle cx=\"112\" cy=\"146\" r=\"2.5\" fill=\"#334155\"/><circle cx=\"40\" cy=\"118\" r=\"13\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.8\"/><text x=\"40\" y=\"123\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">2</text><line x1=\"315\" y1=\"154\" x2=\"384\" y2=\"172\" stroke=\"#334155\" stroke-width=\"1.3\"/><circle cx=\"315\" cy=\"154\" r=\"2.5\" fill=\"#334155\"/><circle cx=\"384\" cy=\"172\" r=\"13\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.8\"/><text x=\"384\" y=\"177\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">3</text><line x1=\"246\" y1=\"228\" x2=\"384\" y2=\"250\" stroke=\"#334155\" stroke-width=\"1.3\"/><circle cx=\"246\" cy=\"228\" r=\"2.5\" fill=\"#334155\"/><circle cx=\"384\" cy=\"250\" r=\"13\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.8\"/><text x=\"384\" y=\"255\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">4</text><line x1=\"210\" y1=\"96\" x2=\"40\" y2=\"62\" stroke=\"#334155\" stroke-width=\"1.3\"/><circle cx=\"210\" cy=\"96\" r=\"2.5\" fill=\"#334155\"/><circle cx=\"40\" cy=\"62\" r=\"13\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.8\"/><text x=\"40\" y=\"67\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">5</text><line x1=\"152\" y1=\"181\" x2=\"40\" y2=\"196\" stroke=\"#334155\" stroke-width=\"1.3\"/><circle cx=\"152\" cy=\"181\" r=\"2.5\" fill=\"#334155\"/><circle cx=\"40\" cy=\"196\" r=\"13\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.8\"/><text x=\"40\" y=\"201\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">6</text><line x1=\"211\" y1=\"385\" x2=\"360\" y2=\"395\" stroke=\"#334155\" stroke-width=\"1.3\"/><circle cx=\"211\" cy=\"385\" r=\"2.5\" fill=\"#334155\"/><circle cx=\"360\" cy=\"395\" r=\"13\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.8\"/><text x=\"360\" y=\"400\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">7</text><line x1=\"172\" y1=\"319\" x2=\"40\" y2=\"334\" stroke=\"#334155\" stroke-width=\"1.3\"/><circle cx=\"172\" cy=\"319\" r=\"2.5\" fill=\"#334155\"/><circle cx=\"40\" cy=\"334\" r=\"13\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.8\"/><text x=\"40\" y=\"339\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">8</text></svg>",
+      "diagramCaption": "Parts of a flowering plant",
+      "labels": [
+        {
+          "n": 1,
+          "answer": "Flower",
+          "accepted": [
+            "flower",
+            "flowers"
+          ]
+        },
+        {
+          "n": 2,
+          "answer": "Bud",
+          "accepted": [
+            "bud",
+            "flower bud",
+            "buds"
+          ]
+        },
+        {
+          "n": 3,
+          "answer": "Fruit",
+          "accepted": [
+            "fruit",
+            "fruits"
+          ]
+        },
+        {
+          "n": 4,
+          "answer": "Leaf",
+          "accepted": [
+            "leaf",
+            "leaves"
+          ]
+        },
+        {
+          "n": 5,
+          "answer": "Stem",
+          "accepted": [
+            "stem",
+            "main stem",
+            "shoot"
+          ]
+        },
+        {
+          "n": 6,
+          "answer": "Branch",
+          "accepted": [
+            "branch",
+            "branches"
+          ]
+        },
+        {
+          "n": 7,
+          "answer": "Tap root (main root)",
+          "accepted": [
+            "tap root",
+            "taproot",
+            "main root",
+            "primary root"
+          ]
+        },
+        {
+          "n": 8,
+          "answer": "Lateral root (side root)",
+          "accepted": [
+            "lateral root",
+            "lateral roots",
+            "side root",
+            "side roots",
+            "secondary root",
+            "secondary roots",
+            "rootlet",
+            "rootlets"
+          ]
+        }
+      ],
+      "hint": "Above the ground is the shoot (stem, branches, leaves, flowers). Below the ground are the roots.",
+      "explanation": "1 – Flower, 2 – Bud (a flower that has not opened yet), 3 – Fruit, 4 – Leaf, 5 – Stem, 6 – Branch, 7 – Tap root (the main root), 8 – Lateral root (the smaller side roots).",
+      "id": 46,
+      "section": "science"
+    },
+    {
+      "type": "label",
+      "marks": 2,
+      "text": "The figure shows a torch bulb. Name the parts marked 1 to 4. (Both pointers marked 4 show the same kind of part.)",
+      "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 330\" font-family=\"Arial, sans-serif\"><rect width=\"380\" height=\"330\" fill=\"#ffffff\"/><path d=\"M160 200 Q160 178 140 160 Q110 132 112 100 Q116 40 190 36 Q264 40 268 100 Q270 132 240 160 Q220 178 220 200 Z\" fill=\"#e3f2fd\" stroke=\"#1e3a8a\" stroke-width=\"2.5\"/><path d=\"M178 200 L178 168 L162 112\" fill=\"none\" stroke=\"#475569\" stroke-width=\"3.5\"/><path d=\"M202 200 L202 168 L218 112\" fill=\"none\" stroke=\"#475569\" stroke-width=\"3.5\"/><path d=\"M162 112 q4 -12 8 0 q4 -12 8 0 q4 -12 8 0 q4 -12 8 0 q4 -12 8 0 q4 -12 8 0 q4 -12 8 0\" fill=\"none\" stroke=\"#f57f17\" stroke-width=\"2.5\"/><rect x=\"156\" y=\"198\" width=\"68\" height=\"58\" rx=\"4\" fill=\"#cfd8dc\" stroke=\"#37474f\" stroke-width=\"2\"/><g stroke=\"#78909c\" stroke-width=\"2\"><line x1=\"156\" y1=\"212\" x2=\"224\" y2=\"216\"/><line x1=\"156\" y1=\"226\" x2=\"224\" y2=\"230\"/><line x1=\"156\" y1=\"240\" x2=\"224\" y2=\"244\"/></g><path d=\"M170 256 L210 256 L200 272 L180 272 Z\" fill=\"#455a64\"/><rect x=\"182\" y=\"272\" width=\"16\" height=\"10\" rx=\"2\" fill=\"#263238\"/><line x1=\"252\" y1=\"72\" x2=\"330\" y2=\"50\" stroke=\"#334155\" stroke-width=\"1.3\"/><circle cx=\"252\" cy=\"72\" r=\"2.5\" fill=\"#334155\"/><circle cx=\"330\" cy=\"50\" r=\"13\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.8\"/><text x=\"330\" y=\"55\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">1</text><line x1=\"178\" y1=\"108\" x2=\"44\" y2=\"62\" stroke=\"#334155\" stroke-width=\"1.3\"/><circle cx=\"178\" cy=\"108\" r=\"2.5\" fill=\"#334155\"/><circle cx=\"44\" cy=\"62\" r=\"13\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.8\"/><text x=\"44\" y=\"67\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">2</text><line x1=\"207\" y1=\"150\" x2=\"330\" y2=\"150\" stroke=\"#334155\" stroke-width=\"1.3\"/><circle cx=\"207\" cy=\"150\" r=\"2.5\" fill=\"#334155\"/><circle cx=\"330\" cy=\"150\" r=\"13\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.8\"/><text x=\"330\" y=\"155\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">3</text><line x1=\"224\" y1=\"234\" x2=\"330\" y2=\"262\" stroke=\"#334155\" stroke-width=\"1.3\"/><circle cx=\"224\" cy=\"234\" r=\"2.5\" fill=\"#334155\"/><circle cx=\"330\" cy=\"262\" r=\"13\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.8\"/><text x=\"330\" y=\"267\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">4</text><line x1=\"182\" y1=\"278\" x2=\"44\" y2=\"290\" stroke=\"#334155\" stroke-width=\"1.3\"/><circle cx=\"182\" cy=\"278\" r=\"2.5\" fill=\"#334155\"/><circle cx=\"44\" cy=\"290\" r=\"13\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.8\"/><text x=\"44\" y=\"295\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">4</text></svg>",
+      "diagramCaption": "Inside a torch bulb",
+      "labels": [
+        {
+          "n": 1,
+          "answer": "Glass case (bulb)",
+          "accepted": [
+            "glass case",
+            "glass",
+            "glass bulb",
+            "bulb",
+            "glass cover",
+            "glass covering"
+          ]
+        },
+        {
+          "n": 2,
+          "answer": "Filament",
+          "accepted": [
+            "filament",
+            "coil",
+            "filament coil"
+          ]
+        },
+        {
+          "n": 3,
+          "answer": "Thick wire (supports the filament)",
+          "accepted": [
+            "thick wire",
+            "thick wires",
+            "wire",
+            "wires",
+            "support wire",
+            "support wires",
+            "supporting wire",
+            "supporting wires",
+            "support",
+            "connecting wire"
+          ]
+        },
+        {
+          "n": 4,
+          "answer": "Terminal",
+          "accepted": [
+            "terminal",
+            "terminals",
+            "metal terminal",
+            "base",
+            "metal base",
+            "metal case",
+            "contact"
+          ]
+        }
+      ],
+      "hint": "Electricity enters and leaves the bulb through its two metal ends.",
+      "explanation": "1 – Glass case, 2 – Filament (the thin coil that glows), 3 – Thick wires that support the filament, 4 – Terminals (the metal side case and the metal tip at the bottom are the bulb's two terminals).",
+      "id": 47,
+      "section": "science"
+    },
+    {
+      "type": "subjective",
+      "marks": 2,
+      "text": "What is a balanced diet? Why is it important for growing children?",
+      "modelAnswer": "A balanced diet contains all the nutrients – carbohydrates, proteins, fats, vitamins and minerals – along with roughage and water, in the right amounts.\nIt is important because it gives energy, helps the body grow and repair itself, and protects it from deficiency diseases.\n\nMarking: meaning 1 mark, importance 1 mark.",
+      "hint": "Think of all the nutrients together.",
+      "explanation": "",
+      "lines": 6,
+      "id": 48,
+      "section": "science"
+    },
+    {
+      "type": "subjective",
+      "marks": 2,
+      "text": "Give ONE difference between tap roots and fibrous roots, with one example of each.",
+      "modelAnswer": "Tap root: one main thick root with smaller side (lateral) roots, e.g. carrot, radish, mustard, mango.\nFibrous roots: a bunch of thin roots of about the same size with no main root, e.g. wheat, grass, maize, rice, onion.\n\nMarking: difference 1 mark, examples ½ mark each.",
+      "hint": "Is there one main root or many similar roots?",
+      "explanation": "",
+      "lines": 6,
+      "id": 49,
+      "section": "science"
+    },
+    {
+      "type": "subjective",
+      "marks": 2,
+      "text": "Neha put a new cell in her torch but the bulb did not glow. On looking closely she saw that the filament was broken. Why did the bulb not glow?",
+      "modelAnswer": "A broken filament makes a gap in the path of electricity, so the circuit is incomplete (open). Current cannot flow through the bulb, so it does not glow. Such a bulb is called a fused bulb.\n\nMarking: 'gap / incomplete circuit' 1 mark, 'current cannot flow' 1 mark.",
+      "hint": "Electricity needs a complete path.",
+      "explanation": "",
+      "lines": 6,
+      "id": 50,
+      "section": "science"
+    },
+    {
+      "type": "subjective",
+      "marks": 2,
+      "text": "What are the 'three Rs' that help us reduce waste? Explain any ONE with an example.",
+      "modelAnswer": "Reduce, Reuse and Recycle.\nExample – Reuse: using old jam bottles to store spices / using the blank side of paper. Reduce: carrying a cloth bag instead of taking new plastic bags. Recycle: old newspapers and plastic are processed into new paper/plastic things.\n\nMarking: three Rs 1 mark, one explained with example 1 mark.",
+      "hint": "R… , R… , R… .",
+      "explanation": "",
+      "lines": 6,
+      "id": 51,
+      "section": "science"
+    },
+    {
+      "type": "subjective",
+      "marks": 3,
+      "text": "Rohan accidentally mixed some common salt with sand. Explain, step by step, how he can get back BOTH the sand and the salt. Name each method used.",
+      "modelAnswer": "1. Add water to the mixture and stir – the salt dissolves, the sand does not (dissolving).\n2. Filter the mixture through filter paper – the sand stays on the paper and the salt solution passes through (filtration). Dry the sand. (Decantation can also be used to pour off the solution.)\n3. Heat the salt solution (or keep it in the sun) until all the water evaporates – the salt is left behind (evaporation).\n\nMarking: 1 mark for each correct step with the method named.",
+      "hint": "Salt dissolves in water but sand does not.",
+      "explanation": "",
+      "lines": 9,
+      "id": 52,
+      "section": "science"
+    },
+    {
+      "type": "subjective",
+      "marks": 3,
+      "text": "(a) Name the THREE things needed to form a shadow.\n(b) Why is the shadow of a red ball black and not red?\n(c) At what time of the day is your shadow the shortest? Why?",
+      "modelAnswer": "(a) A source of light, an opaque object, and a screen (a surface on which the shadow falls).\n(b) A shadow is just the dark area where light is blocked by the object. No light reaches there, so it is dark (black) whatever the colour of the object.\n(c) Around noon (midday), because the Sun is almost overhead.\n\nMarking: 1 mark each for (a), (b), (c).",
+      "hint": "A shadow is where light does not reach.",
+      "explanation": "",
+      "lines": 9,
+      "id": 53,
+      "section": "science"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "मीना को बटुआ कहाँ मिला?",
+      "options": [
+        "विद्यालय में",
+        "सड़क के किनारे",
+        "बाज़ार में",
+        "बस में"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "गद्यांश की दूसरी पंक्ति पढ़िए।",
+      "explanation": "'उसे सड़क के किनारे एक बटुआ पड़ा मिला।'",
+      "passageId": "hindi-passage-1",
+      "id": 54,
+      "section": "hindi"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "बटुए में रखे रुपये किस काम के लिए थे?",
+      "options": [
+        "किताबें खरीदने के लिए",
+        "दादाजी की दवाइयों के लिए",
+        "घर का किराया देने के लिए",
+        "मिठाई खरीदने के लिए"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "दादाजी ने क्या बताया?",
+      "explanation": "दादाजी ने बताया कि 'ये रुपये उनकी दवाइयों के लिए थे।'",
+      "passageId": "hindi-passage-1",
+      "id": 55,
+      "section": "hindi"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "मीना बटुआ लौटाने किसके साथ गई?",
+      "options": [
+        "अपनी सहेली के साथ",
+        "अपने भाई के साथ",
+        "अपनी माँ के साथ",
+        "अकेली"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "hint": "बटुए में लिखे पते पर कौन गया?",
+      "explanation": "'वह अपनी माँ के साथ उस पते पर गई।'",
+      "passageId": "hindi-passage-1",
+      "id": 56,
+      "section": "hindi"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "इस गद्यांश से हमें क्या शिक्षा मिलती है?",
+      "options": [
+        "मिली हुई चीज़ अपने पास रख लेनी चाहिए",
+        "हमें सदा ईमानदार रहना चाहिए",
+        "अनजान लोगों के घर नहीं जाना चाहिए",
+        "हमेशा नई किताबें खरीदनी चाहिए"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "प्रधानाचार्य जी ने किस गुण की प्रशंसा की?",
+      "explanation": "मीना ने बटुआ लौटाकर ईमानदारी दिखाई। शिक्षा: हमें सदा ईमानदार रहना चाहिए।",
+      "passageId": "hindi-passage-1",
+      "id": 57,
+      "section": "hindi"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "'सच' शब्द का विलोम (उल्टा अर्थ) क्या है?",
+      "options": [
+        "सत्य",
+        "झूठ",
+        "सही",
+        "ठीक"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "जो सच न हो।",
+      "explanation": "सच का विलोम है झूठ। (सत्य – सच का पर्यायवाची है।)",
+      "id": 58,
+      "section": "hindi"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "'सूरज' शब्द का पर्यायवाची (समान अर्थ) शब्द कौन-सा है?",
+      "options": [
+        "चंद्रमा",
+        "रवि",
+        "तारा",
+        "बादल"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "दिनकर, भानु, …",
+      "explanation": "सूरज के पर्यायवाची: रवि, सूर्य, दिनकर, भानु। चंद्रमा = चाँद।",
+      "id": 59,
+      "section": "hindi"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "निम्नलिखित में से भाववाचक संज्ञा कौन-सी है?",
+      "options": [
+        "मीठा",
+        "मिठाई",
+        "मिठास",
+        "आम"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "hint": "जो किसी गुण या भाव का नाम हो, जिसे देखा-छुआ न जा सके।",
+      "explanation": "'मिठास' एक गुण (भाव) का नाम है – भाववाचक संज्ञा। मीठा – विशेषण; मिठाई, आम – जातिवाचक संज्ञा।",
+      "id": 60,
+      "section": "hindi"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "'पुस्तक' शब्द का बहुवचन क्या है?",
+      "options": [
+        "पुस्तकें",
+        "पुस्तकों",
+        "पुस्तके",
+        "पुस्तकाएँ"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "hint": "अ-कारांत स्त्रीलिंग शब्द में 'एँ/एं' लगता है।",
+      "explanation": "पुस्तक → पुस्तकें (जैसे बात → बातें)।",
+      "id": 61,
+      "section": "hindi"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "'घोड़ा' शब्द का स्त्रीलिंग क्या है?",
+      "options": [
+        "घोड़ी",
+        "घोड़िन",
+        "घोड़नी",
+        "घोड़ाइन"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "hint": "लड़का → लड़की",
+      "explanation": "आ-कारांत पुल्लिंग शब्द में 'आ' → 'ई': घोड़ा → घोड़ी।",
+      "id": 62,
+      "section": "hindi"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "'बच्चे मैदान में खेल रहे हैं।' – इस वाक्य में क्रिया कौन-सी है?",
+      "options": [
+        "बच्चे",
+        "मैदान",
+        "में",
+        "खेल रहे हैं"
+      ],
+      "correctIndices": [
+        3
+      ],
+      "hint": "जो शब्द काम का होना या करना बताए।",
+      "explanation": "'खेल रहे हैं' काम के होने को बताता है, इसलिए यह क्रिया है।",
+      "id": 63,
+      "section": "hindi"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "'जो ईश्वर में विश्वास करता हो' – इसके लिए एक शब्द है:",
+      "options": [
+        "नास्तिक",
+        "आस्तिक",
+        "पुजारी",
+        "भक्त"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "hint": "इसका उल्टा 'नास्तिक' है।",
+      "explanation": "ईश्वर में विश्वास करने वाला – आस्तिक; विश्वास न करने वाला – नास्तिक।",
+      "id": 64,
+      "section": "hindi"
+    },
+    {
+      "type": "mcq",
+      "marks": 1,
+      "text": "मुहावरा 'आँखों का तारा' का अर्थ है:",
+      "options": [
+        "बहुत प्यारा",
+        "आँख में चोट लगना",
+        "रात में तारे देखना",
+        "बहुत चालाक"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "hint": "माँ के लिए उसका बच्चा …",
+      "explanation": "'आँखों का तारा' = बहुत प्यारा। उदाहरण: छोटा मोहन अपनी दादी की आँखों का तारा है।",
+      "id": 65,
+      "section": "hindi"
+    },
+    {
+      "type": "subjective",
+      "marks": 3,
+      "text": "नीचे दिए गए वाक्यों को शुद्ध करके लिखिए:\n(क) मैं कल दिल्ली जाऊँगी था।\n(ख) सीता खाना खा रहा है।\n(ग) बच्चे पार्क में खेलता है।\n\n(आप हिंदी में टाइप कर सकते हैं, या रोमन अक्षरों में (Hinglish) लिख सकते हैं, या काग़ज़ पर लिखकर नीचे 'I wrote my answer on paper' पर टिक करें।)",
+      "modelAnswer": "(क) मैं कल दिल्ली जाऊँगी। (या: मैं कल दिल्ली गई थी।)\n(ख) सीता खाना खा रही है।\n(ग) बच्चे पार्क में खेलते हैं।\n\nअंक: हर सही वाक्य के लिए 1 अंक।",
+      "hint": "कर्ता के लिंग, वचन और काल के अनुसार क्रिया बदलती है।",
+      "explanation": "",
+      "lines": 6,
+      "id": 66,
+      "section": "hindi"
+    },
+    {
+      "type": "subjective",
+      "marks": 5,
+      "text": "अपने विद्यालय के प्रधानाचार्य को दो दिन के अवकाश (छुट्टी) के लिए एक प्रार्थना-पत्र लिखिए। (कारण: बड़ी बहन का विवाह)\n\n(आप हिंदी में टाइप कर सकते हैं, या रोमन अक्षरों में (Hinglish) लिख सकते हैं, या काग़ज़ पर लिखकर नीचे 'I wrote my answer on paper' पर टिक करें।)",
+      "modelAnswer": "नमूना:\nसेवा में,\nप्रधानाचार्य जी,\nसरस्वती विद्या मंदिर, जयपुर\n\nविषय: दो दिन के अवकाश हेतु प्रार्थना-पत्र\n\nमहोदय,\nसविनय निवेदन है कि मेरी बड़ी बहन का विवाह 12 और 13 तारीख़ को है। विवाह में शामिल होने के कारण मैं इन दो दिनों विद्यालय नहीं आ सकूँगा/सकूँगी। अतः आपसे प्रार्थना है कि मुझे दो दिन का अवकाश देने की कृपा करें।\n\nधन्यवाद।\n\nआपका आज्ञाकारी शिष्य / आपकी आज्ञाकारिणी शिष्या\nनाम: अमित\nकक्षा: छह\nदिनांक: 10 जनवरी\n\nअंक: प्रारूप (सेवा में, विषय, संबोधन, समापन, नाम-दिनांक) 2, विषय-वस्तु 2, भाषा 1।",
+      "hint": "सेवा में → विषय → महोदय → निवेदन → धन्यवाद → नाम, कक्षा, दिनांक।",
+      "explanation": "",
+      "lines": 14,
+      "id": 67,
+      "section": "hindi"
+    }
+  ]
+}
